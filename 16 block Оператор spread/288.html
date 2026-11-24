@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Шаблон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        let arr = [1, 2, 3, 4, 5];
+        function func(num1, num2, num3, num4, num5) {
+            return num1 + num2 + num3 + num4 + num5;
+        }
+        console.log(func(...arr));
+    </script>
+
+    <script>
+        let arr1 = [5, 2, 8, 1, 9];
+        let min = Math.min(...arr);
+        console.log(min);    
+    </script>
+</body>
+</html>

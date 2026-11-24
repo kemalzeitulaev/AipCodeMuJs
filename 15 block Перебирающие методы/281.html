@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Шаблон</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <script>
+        let arr = [4, 9, 16, 25, 36];
+        let result = arr.map(function(num) {
+            return Math.sqrt(num);
+        });
+        console.log(result);
+
+        let arr2 = ['Привет', 'Мир', 'JavaScript'];
+        let result2 = arr2.map(function(str) {
+            return str + '!';
+        });
+        console.log(result2);
+
+        let arr3 = ['hello', 'world', 'JavaScript'];
+        let result3 = arr3.map(function(str2) {
+            return str2.split('').reverse().join('');
+        });
+        console.log(result3);
+
+        let arr4 = ['123', '456', '789'];
+        let result4 = arr4.map(function(str3) {
+            return str3.split('').map(Number);
+        });
+        console.log(result4);
+
+        let arr5 = [1, 2, 3, 4, 5];
+        let result5 = arr5.map(function(num2, index) {
+            return num2 * index;
+        });
+        console.log(result5);
+    </script>
+
+    <script>
+        let arr6 = [1, 2, 3, 4, 5];
+        let sum = 0;
+        arr.forEach(function(num) {
+            sum += num * num;
+        });
+        console.log(sum);
+    </script>
+
+    <script>
+        let arr7 = [-5, 3, -2, 8, 0, 4];
+        let result7 = arr7.filter(function(num7) {
+            return num7 > 0;
+        });
+        console.log(result7);
+
+        let arr8 = [-5, 3, -2, 8, 0, 4];
+        let result8 = arr8.filter(function(num8) {
+            return num8 < 0;
+        });
+        console.log(result8);
+
+        let arr9 = [-2, 0, 3, 7, 10, 15, 5];
+        let result9 = arr9.filter(function(num9) {
+            return num9 > 0 && num9 < 10;
+        });
+        console.log(result9);
+
+        let arr10 = ['Привет', 'Мир', 'JavaScript', 'Код', 'Программирование'];
+        let result10 = arr10.filter(function(str7) {
+            return str7.length > 5;
+        });
+        console.log(result10);
+
+        let arr11 = [5, 10, 3, 8, 2, 7];
+        let result11 = arr11.filter(function(num10, index7) {
+            return num10 * index7 < 30;
+        });
+        console.log(result11);
+
+        let arr12 = [1, 2, [3, 4], 5, [6, 7]];
+        let result12 = arr12.filter(function(elem7) {
+            return !Array.isArray(elem7);
+        });
+        console.log(result12);
+    </script>
+
+    <script>
+        let arr13 = [1, 5, 10, 3, 7];
+        let result13 = arr13.every(function(num11) {
+            return num11 > 0;
+        });
+        console.log(result13);
+
+        let arr14 = [5, 10, 3, 8, 2, 7];
+        let result14 = arr14.every(function(num12, index8) {
+            return num12 * index8 < 30;
+        });
+        console.log(result14);
+    </script>
+</body>
+</html>
