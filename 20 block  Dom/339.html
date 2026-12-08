@@ -1,0 +1,1227 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Основы DOM</title>
+</head>
+<body>
+        <p>Изучаем основы работы с DOM.</p>
+    <script>
+        console.log('JavaScript подключён!'); //1
+    </script>
+
+        <p id="elem1">1</p>
+        <p id="elem2">2</p>
+        <p id="elem3">3</p>
+    <script>
+        let elem1 = document.querySelector('#elem1');//2
+        let elem2 = document.querySelector('#elem2');
+        let elem3 = document.querySelector('#elem3');
+        console.log(elem1);
+        console.log(elem2);
+        console.log(elem3);
+    </script>
+
+        <div id="block">
+            <p>1</p>
+            <p>2</p>
+        </div>
+    <script>
+        let elem4 = document.querySelector('#block p');//3
+        console.log(elem4);
+    </script>
+
+        <div class="block">
+            <p>1</p>
+            <p>2</p>
+        </div>
+    <script>
+        let elem5 = document.querySelector('.block p');//4
+        console.log(elem5);
+    </script>
+
+        <p class="www">text</p>
+        <p class="www">text</p>
+    <script>
+        let elem6 = document.querySelector('p.www');//5
+        console.log(elem6);
+    </script>
+
+        <input id="button1" type="submit">
+        <input id="button2" type="submit">
+        <input id="button3" type="submit">
+    <script>
+        let button7 = document.querySelector('#button1');//6
+        let button8 = document.querySelector('#button2');
+        let button9 = document.querySelector('#button3');
+        button7.addEventListener('click', function() {
+            console.log(1);
+        });
+        button8.addEventListener('click', function() {
+            console.log(2);
+        });
+        button9.addEventListener('click', function() {
+            console.log(3);
+        });
+    </script>
+
+        <input id="button1" type="submit" value="button1">
+        <input id="button2" type="submit" value="button2">
+    <script>
+        let button10 = document.querySelector('#button1');//7
+        let button11 = document.querySelector('#button2');
+        button10.addEventListener('click', func1);
+        button11.addEventListener('click', func2);
+        function func1() {
+            console.log(1);
+        }
+        function func2() {
+            console.log(2);
+        }
+    </script>
+
+        <p id="elem1">text</p>
+        <p id="elem2">text</p>
+        <p id="elem3">text</p>
+        <p id="elem4">text</p>
+        <p id="elem5">text</p>
+    <script>
+        let elem7 = document.querySelector('#elem1');//8
+        let elem8 = document.querySelector('#elem2');
+        let elem9 = document.querySelector('#elem3');
+        let elem10 = document.querySelector('#elem4');
+        let elem11 = document.querySelector('#elem5');
+        elem7.addEventListener('click', func);
+        elem8.addEventListener('click', func);
+        elem9.addEventListener('click', func);
+        elem10.addEventListener('click', func);
+        elem11.addEventListener('click', func);
+        function func() {
+            console.log('message');
+        }
+    </script>
+
+        <p id="elem">text</p>
+    <script>
+        let elem12 = document.querySelector('#elem');//9
+        elem12.addEventListener('click', func1);
+        elem12.addEventListener('click', func2);
+        elem12.addEventListener('click', func3);
+        function func1() {
+            console.log('1');
+        }
+        function func2() {
+            console.log('2');
+        }
+        function func3() {
+            console.log('3');
+        }
+    </script>
+
+        <input id="button1" type="submit" value="Нажми дважды">
+    <script>
+        let button13 = document.querySelector('#button1');//10
+        button13.addEventListener('dblclick', function() {
+            console.log('Произошёл двойной клик!');
+        });
+    </script>
+
+        <input id="button2" type="submit" value="Наведи курсор">
+    <script>
+        let button14 = document.querySelector('#button2');//11
+        button14.addEventListener('mouseover', function() {
+            console.log('Курсор наведён на кнопку!');
+        });
+    </script>
+
+        <input id="button3" type="submit" value="Убери курсор">
+    <script>
+        let button15 = document.querySelector('#button3');//12
+        button15.addEventListener('mouseout', function() {
+            console.log('Курсор покинул кнопку!');
+        });
+    </script>
+
+        <input id="button4" type="submit" value="Наведи или убери курсор">
+    <script>
+        let button16 = document.querySelector('#button4');//13
+        button16.addEventListener('mouseover', function() {
+            console.log('Курсор наведён!');
+        });
+        button16.addEventListener('mouseout', function() {
+            console.log('Курсор убран!');
+        });
+    </script>
+
+        <p id="elem13">Привет, мир!</p>
+        <button id="button1">Прочитать текст</button>
+    <script>
+        let elem13 = document.querySelector('#elem13');//14
+        let button18 = document.querySelector('#button1');
+        button18.addEventListener('click', function() {
+            console.log(elem1.textContent);
+        });
+    </script>
+
+        <p id="elem21">Старый текст</p>
+        <button id="button2">Изменить текст</button>
+    <script>
+        let elem21 = document.querySelector('#elem21');//15
+        let button19 = document.querySelector('#button2');
+        button19.addEventListener('click', function() {
+            elem2.textContent = 'Новый текст!';
+        });
+    </script>
+
+        <p id="elem31">10</p>
+        <p id="elem41">20</p>
+        <button id="button3">Посчитать сумму</button>
+    <script>
+        let elem31 = document.querySelector('#elem3');//16
+        let elem41 = document.querySelector('#elem4');
+        let button20 = document.querySelector('#button3');
+
+        button20.addEventListener('click', function() {
+            let sum1 = Number(elem31.textContent) + Number(elem41.textContent);
+            console.log(sum1);
+        });
+    </script>
+
+        <p id="elem5">10</p>
+        <p id="elem6">20</p>
+        <p id="elem7">30</p>
+        <div id="block"></div>
+        <button id="button4">Посчитать сумму</button>
+    <script>
+        let elem51 = document.querySelector('#elem5');//17
+        let elem61 = document.querySelector('#elem6');
+        let elem71 = document.querySelector('#elem7');
+        let block1 = document.querySelector('#block');
+        let button21 = document.querySelector('#button4');
+        button21.addEventListener('click', function() {
+            let sum2 = Number(elem51.textContent) +
+                Number(elem61.textContent) +
+                Number(elem71.textContent);
+            block1.textContent = sum2;
+        });
+    </script>
+
+        <p id="elem8">51</p>
+        <button id="button5">Увеличить</button>
+    <script>
+        let elem81 = document.querySelector('#elem8');//18
+        let button22 = document.querySelector('#button5');
+        button22.addEventListener('click', function() {
+            let number1 = Number(elem81.textContent);
+            number1++;
+            elem8.textContent = number1;
+        });
+    </script>
+
+        <p id="elem91">Привет</p>
+        <button id="button6">Добавить знак</button>
+    <script>
+        let elem91 = document.querySelector('#elem9');//19
+        let button23 = document.querySelector('#button6');
+
+        button23.addEventListener('click', function() {
+            elem91.textContent = elem91.textContent + '!';
+        });
+    </script>
+
+        <p id="elem1"><b>Привет</b>, <i>мир!</i></p>
+        <button id="button1">Прочитать HTML</button>
+    <script>
+        let elem14 = document.querySelector('#elem1');//20
+        let button24 = document.querySelector('#button1');
+
+        button24.addEventListener('click', function() {
+            console.log(elem14.innerHTML);
+        });
+    </script>
+
+        <p id="elem2">Старый текст</p>
+        <button id="button2">Изменить текст</button>
+    <script>
+        let elem15 = document.querySelector('#elem2');//21
+        let button25 = document.querySelector('#button2');
+        button25.addEventListener('click', function() {
+            elem15.innerHTML = '<b>Новый жирный текст!</b>';
+        });
+    </script>
+
+        <input id="elem" type="email">
+        <button id="button">Показать тип</button>
+    <script>
+        let elem19 = document.querySelector('#elem');//22
+        let button26 = document.querySelector('#button');
+        button26.addEventListener('click', function() {
+            console.log(elem19.type);
+        });
+    </script>   
+    
+        <input id="elem" type="email">
+        <button id="button">Изменить тип</button>
+    <script>
+        let elem18 = document.querySelector('#elem');//23
+        let button27 = document.querySelector('#button');
+        button27.addEventListener('click', function() {
+            elem18.type = 'submit';
+        });
+    </script>
+
+        <a id="link" href="https://google.com">Перейти на Google</a>
+        <p id="elem"></p>
+        <button id="button">Показать ссылку</button>
+    <script>
+        let link1 = document.querySelector('#link');//24
+        let elem17 = document.querySelector('#elem');
+        let button28 = document.querySelector('#button');
+        button28.addEventListener('click', function() {
+            elem17.textContent = link1.href;
+        });
+    </script>
+
+        <a id="link" href="https://google.com">Google</a>
+        <button id="button">Добавить адрес</button>
+    <script>
+        let link2 = document.querySelector('#link');//25
+        let button29 = document.querySelector('#button');
+        button29.addEventListener('click', function() {
+            link2.textContent = link2.textContent + ' (' + link2.href + ')';
+        });
+    </script>
+
+        <img id="image" src="image.jpg" alt="Картинка">
+        <p id="elem"></p>
+        <button id="button">Показать путь</button>
+    <script>
+        let image1 = document.querySelector('#image');//26
+        let elem16 = document.querySelector('#elem');
+        let button30 = document.querySelector('#button');
+        button30.addEventListener('click', function() {
+            elem16.textContent = image1.src;
+        });
+    </script>
+
+        <img id="image" src="image.jpg" alt="Картинка">
+        <button id="button">Изменить ширину</button>
+    <script>
+        let image2 = document.querySelector('#image');//27
+        let button31 = document.querySelector('#button');
+        button31.addEventListener('click', function() {
+            image2.width = 300;
+        });
+    </script>
+
+        <img id="image" src="image.jpg" width="150" alt="Картинка">
+        <button id="button">Увеличить ширину</button>
+    <script>
+        let image3 = document.querySelector('#image');//28
+        let button32 = document.querySelector('#button');
+        button32.addEventListener('click', function() {
+            image3.width = image3.width * 2;
+        });
+    </script>
+
+        <img id="image" src="image1.jpg" alt="Картинка" width="300">
+        <button id="button1">Первая картинка</button>
+        <button id="button2">Вторая картинка</button>
+    <script>
+        let image4 = document.querySelector('#image');//29
+        let button33 = document.querySelector('#button1');
+        let button34 = document.querySelector('#button2');
+        button33.addEventListener('click', function() {
+            image4.src = 'image1.jpg';
+        });
+        button34.addEventListener('click', function() {
+            image4.src = 'image2.jpg';
+        });
+    </script>    
+
+        <input id="elem1">
+        <button id="button1">Записать текст</button>
+    <script>
+        let elem20 = document.querySelector('#elem1');//30
+        let button35 = document.querySelector('#button1');
+        button35.addEventListener('click', function() {
+            elem20.value = 'Привет, мир!';
+        });
+    </script>
+
+        <input id="elem2">
+        <p id="paragraph1"></p>
+        <button id="button2">Показать текст</button>
+    <script>
+        let elem93 = document.querySelector('#elem2');//31
+        let paragraph1 = document.querySelector('#paragraph1');
+        let button36 = document.querySelector('#button2');
+        button36.addEventListener('click', function() {
+            paragraph1.textContent = elem93.value;
+        });
+    </script>
+
+        <input id="elem3" placeholder="Введите число">
+        <input id="elem4" placeholder="Результат">
+        <button id="button3">Возвести в квадрат</button>
+    <script>
+        let elem94 = document.querySelector('#elem3');//32
+        let elem95 = document.querySelector('#elem4');
+        let button37 = document.querySelector('#button3');
+        button37.addEventListener('click', function() {
+            elem95.value = Number(elem94.value) ** 2;
+        });
+    </script>
+
+        <input id="elem5" value="Первое значение">
+        <input id="elem6" value="Второе значение">
+        <button id="button4">Поменять местами</button>
+    <script>
+        let elem90 = document.querySelector('#elem5');//33
+        let elem92 = document.querySelector('#elem6');
+        let button38 = document.querySelector('#button4');
+        button38.addEventListener('click', function() {
+            let temp1 = elem20.value;
+            elem90.value = elem21.value;
+            elem92.value = temp1;
+        });
+    </script>
+
+        <input id="elem7" placeholder="Первое число">
+        <input id="elem8" placeholder="Второе число">
+        <input id="elem9" placeholder="Третье число">
+        <input id="elem10" placeholder="Четвёртое число">
+        <input id="elem11" placeholder="Пятое число">
+        <p id="paragraph2"></p>
+        <button id="button5">Вычислить среднее</button>
+    <script>
+        let elem22 = document.querySelector('#elem7');//34
+        let elem23 = document.querySelector('#elem8');
+        let elem24 = document.querySelector('#elem9');
+        let elem25 = document.querySelector('#elem10');
+        let elem26 = document.querySelector('#elem11');
+        let paragraph2 = document.querySelector('#paragraph2');
+        let button39 = document.querySelector('#button5');
+        button39.addEventListener('click', function() {
+            let sum3 = Number(elem22.value) +
+                Number(elem23.value) +
+                Number(elem24.value) +
+                Number(elem25.value) +
+                Number(elem26.value);
+            let average1 = sum3 / 5;
+            paragraph2.textContent = average1;
+        });
+    </script>
+
+        <input id="elem" value="text">
+    <script>
+        let elem27 = document.querySelector('#elem');//35
+        elem27.addEventListener('focus', function() {
+            elem27.value = 1;
+        });
+        elem27.addEventListener('blur', function() {
+            elem27.value = 2;
+        });
+    </script>
+
+        <input id="elem">
+        <p id="result"></p>
+    <script>
+        let elem28 = document.querySelector('#elem');//36
+        let result1 = document.querySelector('#result');
+        elem28.addEventListener('blur', function() {
+            let number1 = Number(elem28.value);
+            result1.textContent = number1 * number1;
+        });
+    </script>   
+
+        <input id="elem" value="Введите текст">
+    <script>
+        let elem29 = document.querySelector('#elem');//37
+        elem29.addEventListener('focus', function() {
+            elem29.value = '';
+        });
+    </script>
+
+        <div id="elem" class="content no-gap"></div>
+        <button id="button">Получить класс</button>
+        <p id="result"></p>
+    <script>
+        let elem30 = document.querySelector('#elem');//38
+        let button40 = document.querySelector('#button');
+        let result2 = document.querySelector('#result');
+        button40.addEventListener('click', function() {
+            result2.textContent = elem30.className;
+        });
+    </script>
+
+        <div id="elem"></div>
+        <button id="button">Добавить класс</button>
+    <script>
+        let elem99 = document.querySelector('#elem');//39
+        let button41 = document.querySelector('#button');
+        button41.addEventListener('click', function() {
+            elem99.className = 'new-class';
+        });
+    </script>
+
+        <div id="elem" class="aaa bbb ccc"></div>
+        <button id="button">Получить классы</button>
+        <p id="result"></p>
+    <script>
+        let elem32 = document.querySelector('#elem');//40
+        let button42 = document.querySelector('#button');
+        let result3 = document.querySelector('#result');
+        button42.addEventListener('click', function() {
+            let classes1 = elem32.className.split(' ');
+            result3.textContent = classes1;
+            console.log(classes1);
+        });
+    </script>
+
+        <img id="image" src="avatar.png">
+    <script>
+        console.log(document.querySelector('#image').src);//49
+    </script>
+
+        <img id="image" src="avatar.png" width="300" height="500">  
+    <script>
+        let image99 = document.querySelector('#image');//50
+        console.log(image99.src);
+        console.log(image99.width);
+        console.log(image99.height);
+    </script>
+
+        <input id="elem" value="0">
+    <script>
+        let elem33 = document.querySelector('#elem');//51
+        elem33.addEventListener('focus', function() {
+            this.value = 1;
+        });
+        elem33.addEventListener('blur', function() {
+            this.value = 2;
+        });
+    </script>
+
+        <button id="button" value="1">1</button>
+    <script>
+        let button43 = document.querySelector('#button');//52
+        button43.addEventListener('click', function() {
+            this.value = Number(this.value) + 1;
+            this.textContent = this.value;
+        });
+    </script>
+
+        <p>Первый абзац</p>
+        <p>Второй абзац</p>
+        <p>Третий абзац</p>
+        <p>Четвертый абзац</p>
+        <p>Пятый абзац</p>
+    <script>
+        let elems1 = document.querySelectorAll('p');//53
+        for (let elem34 of elems1) {
+            elem34.addEventListener('click', function() {
+                this.textContent += '!';
+            });
+        }
+    </script>
+
+        <input value="2">
+        <input value="5">
+        <input value="10">
+    <script>
+        let elems2 = document.querySelectorAll('input');//54
+        for (let elem35 of elems2) {
+            elem35.addEventListener('blur', function() {
+                this.value = Number(this.value) ** 2;
+            });
+        }
+    </script>
+
+        <p>Первый абзац</p>
+        <p>Второй абзац</p>
+        <p>Третий абзац</p>
+        <button id="button">Изменить текст</button>
+    <script>
+        let button44 = document.querySelector('#button');//55
+        button44.addEventListener('click', function() {
+            let elems3 = document.querySelectorAll('p');
+            for (let elem36 of elems3) {
+                elem36.textContent = 'text';
+            }
+        });
+    </script>
+
+        <p>Первый абзац</p>
+        <p>Второй абзац</p>
+        <p>Третий абзац</p>
+        <button id="button">Добавить номера</button>
+    <script>
+        let button45 = document.querySelector('#button');//56
+        button45.addEventListener('click', function() {
+            let elems4 = document.querySelectorAll('p');
+            let number2 = 1;
+            for (let elem37 of elems4) {
+                elem37.textContent += ' ' + number2;
+                number2++;
+            }
+        });
+    </script>
+
+        <input type="number" value="10">
+        <input type="number" value="20">
+        <input type="number" value="30">
+        <p id="result"></p>
+        <button id="button">Посчитать сумму</button>
+    <script>
+        let button46 = document.querySelector('#button');//57
+        let result4 = document.querySelector('#result');
+        button46.addEventListener('click', function() {
+            let elems5 = document.querySelectorAll('input');
+            let sum4 = 0;
+            for (let elem38 of elems5) {
+                sum4 += Number(elem38.value);
+            }
+            result4.textContent = sum4;
+        });
+    </script>
+
+        <input value="5">
+        <input value="10">
+        <input value="15">
+    <script>
+        function func1() {//58
+            this.value = Number(this.value) + 1;
+        }
+        let elems6 = document.querySelectorAll('input');
+        for (let elem39 of elems6) {
+            elem39.addEventListener('blur', func1);
+        }
+    </script>
+
+        <p>2</p>
+        <p>5</p>
+        <p>10</p>
+        <p>15</p>
+    <script>
+        function func2() {//59
+            this.textContent = Number(this.textContent) ** 2;
+        }
+        let elems7 = document.querySelectorAll('p');
+        for (let elem40 of elems7) {
+            elem40.addEventListener('click', func2);
+        }
+    </script>
+
+        <div>1</div>
+        <div>2</div>
+        <div>3</div>
+        <div>4</div>
+        <div>5</div>
+    <script>
+        let divs1 = document.querySelectorAll('div');//60
+        for (let div1 of divs1) {
+            div1.addEventListener('click', function() {
+                this.textContent++;
+            });
+        }
+    </script>
+
+        <a id="link" href="https://example.com">Перейти на сайт</a>
+        <button id="button">Добавить адрес</button>
+    <script>
+        let link3 = document.querySelector('#link');//61
+        let button47 = document.querySelector('#button');
+        button47.addEventListener('click', function func3() {
+            link3.textContent += ' (' + link3.href + ')';
+            this.removeEventListener('click', func3);
+        });
+    </script>
+
+        <button id="button" value="1">1</button>
+    <script>
+        let button48 = document.querySelector('#button');///62
+        function func4() {
+            this.value = Number(this.value) + 1;
+            this.textContent = this.value;
+            if (Number(this.value) == 10) {
+                this.removeEventListener('click', func4);
+            }
+        }
+        button48.addEventListener('click', func4);
+    </script>
+
+        <p>Первый абзац</p>
+        <p>Второй абзац</p>
+        <p>Третий абзац</p>
+    <script>
+        let elems8 = document.querySelectorAll('p');//63
+        for (let elem41 of elems8) {
+            elem41.addEventListener('click', func5);
+        }
+        function func5() {
+            this.textContent += '!';
+            this.removeEventListener('click', func5);
+        }
+    </script>
+
+        <ul>
+            <li>1</li>
+            <li>5</li>
+            <li>8</li>
+            <li>10</li>
+        </ul>
+    <script>
+        let elems9 = document.querySelectorAll('li');//64
+        for (let elem42 of elems9) {
+            elem42.addEventListener('click', function func6() {
+                this.textContent = Number(this.textContent) + 1;
+            });
+        }
+    </script>
+
+        <ul>
+            <li>1</li>
+            <li>5</li>
+            <li>8</li>
+            <li>10</li>
+        </ul>
+    <script>
+        let elems10 = document.querySelectorAll('li');//65
+        for (let elem43 of elems10) {
+            elem43.addEventListener('click', function func7() {
+                this.textContent = Number(this.textContent) + 1;
+                this.removeEventListener('click', func7);
+            });
+        }
+    </script>
+
+        <ul>
+            <li>1</li>
+            <li>5</li>
+            <li>8</li>
+            <li>10</li>
+            <li>12</li>
+        </ul>
+    <script>
+        let elems11 = document.querySelectorAll('li');//66 
+        for (let elem44 of elems11) {
+            elem44.addEventListener('click', function func8() {
+                if (Number(this.textContent) < 10) {
+                    this.textContent = Number(this.textContent) + 1;
+                } else {
+                    this.removeEventListener('click', func8);
+                }
+            });
+        }
+    </script>
+
+        <ul>
+            <li>2000</li>
+            <li>2004</li>
+            <li>2021</li>
+            <li>2022</li>
+            <li>2025</li>
+            <li>2031</li>
+        </ul>
+    <script>
+        let elems12 = document.querySelectorAll('li');//67
+        let sum5 = 0;
+        for (let elem45 of elems12) {
+            let year1 = Number(elem45.textContent);
+            let digits1 = String(year1).split('');
+            let digitSum1 = 0;
+            for (let digit1 of digits1) {
+                digitSum1 += Number(digit1);
+            }
+            if (digitSum1 === 6) {
+                console.log(year1);
+                sum5 += year1;
+            }
+        }
+        console.log('Сумма годов: ' + sum5);
+    </script>
+
+<!--<script> //68
+let elems13 = document.querySelectorAll('p');
+for (let elem46 of elems13) {
+    elem46.textContent += '!';
+}
+
+let elems14 = document.querySelectorAll('p');
+for (let elem47 of elems14) {
+    elem47.addEventListener('click', function() {
+        this.textContent = Number(this.textContent) + 1;
+    });
+}
+
+let button49 = document.querySelector('button');
+let elem48 = document.querySelector('p');
+button49.addEventListener('click', function() {
+    elem48.innerHTML = '<b>' + elem48.innerHTML + '</b>';
+});
+
+let button50 = document.querySelector('button');
+let elems15 = document.querySelectorAll('p');
+button50.addEventListener('click', function() {
+    let sum6 = 0;
+
+    for (let elem49 of elems15) {
+        sum6 += Number(elem49.textContent);
+    }
+
+    console.log(sum6);
+});
+
+let elems16 = document.querySelectorAll('p');
+for (let elem50 of elems16) {
+    elem50.addEventListener('click', function() {
+        this.textContent += '!';
+    });
+}
+
+let button51 = document.querySelector('button');
+let elems17 = document.querySelectorAll('p');
+button51.addEventListener('click', function() {
+    for (let elem51 of elems17) {
+        elem51.innerHTML = '<b>' + elem51.innerHTML + '</b>';
+    }
+});
+
+let button52 = document.querySelector('button');
+let elems18 = document.querySelectorAll('p');
+button52.addEventListener('click', function() {
+    let sum7 = 0;
+    for (let elem52 of elems18) {
+        sum7 += Number(elem52.textContent);
+    }
+    console.log(sum7);
+});
+
+let button53 = document.querySelector('button');
+let elems19 = document.querySelectorAll('input');
+button53.addEventListener('click', function() {
+    let sum8 = 0;
+    for (let elem53 of elems19) {
+        sum8 += Number(elem53.value);
+    }
+    console.log(sum8);
+});
+
+let btn1 = document.querySelector('#btn');
+let inp4 = document.querySelector('#inp1');
+let inp5 = document.querySelector('#inp2');
+let inp6 = document.querySelector('#inp3');
+btn1.addEventListener('click', function() {
+    inp6.value = Number(inp4.value) + Number(inp5.value);
+});
+
+let btn2 = document.querySelector('#btn');
+let res1 = document.querySelector('#res');
+let inp7 = document.querySelector('#inp1');
+let inp8 = document.querySelector('#inp2');
+btn2.addEventListener('click', function() {
+    res1.textContent = Number(inp7.value) + Number(inp8.value);
+});
+
+let inputs1 = document.querySelectorAll('input');
+let button54 = document.querySelector('#btn');
+button54.addEventListener('click', function() {
+    for (let input1 of inputs1) {
+        if (input1.value === input1.dataset.text) {
+            input1.classList.add('right');
+        } else {
+            input1.classList.add('wrong');
+        }
+    }
+});
+
+let inputs2 = document.querySelectorAll('input');
+let button55 = document.querySelector('#btn');
+let texts1 = [
+    'text1',
+    'text2',
+    'text3'
+];
+button55.addEventListener('click', function() {
+    for (let i1 = 0; i1 < inputs2.length; i1++) {
+        if (inputs2[i1].value === texts1[i1]) {
+            inputs2[i1].classList.add('right');
+        } else {
+            inputs2[i1].classList.add('wrong');
+        }
+    }
+});
+
+let inputs3 = document.querySelectorAll('input');
+let btn3 = document.querySelector('#btn');
+btn3.addEventListener('click', function() {
+    let sum9 = 0;
+    for (let input2 of inputs3) {
+        sum9 += Number(input2.value);
+    }
+    console.log(sum9);
+});
+
+let btn4 = document.querySelector('#btn');
+let inp9 = document.querySelector('#inp1');
+let inp10 = document.querySelector('#inp2');
+let inp11 = document.querySelector('#inp3');
+btn4.addEventListener('click', function() {
+    let sum10 = Number(inp9.value) + Number(inp10.value);
+    inp11.value = sum10;
+});
+
+let inp12 = document.querySelector('#inp');
+inp12.addEventListener('blur', function() {
+    let digits2 = this.value.split('');
+    let sum11 = 0;
+    for (let digit2 of digits2) {
+        sum11 += Number(digit2);
+    }
+    console.log(sum11);
+});
+    </script>--> 
+
+        <input id="inp">
+        <p id="text">Текст: </p>
+    <script>
+        const inp54 = document.querySelector('#inp');//69
+        const text54 = document.querySelector('#text');
+        inp54.addEventListener('blur', function() {
+            text54.textContent += this.value;
+        });
+    </script>
+
+        <input class="inp">
+        <input class="inp">
+        <input class="inp">
+        <p id="result"></p>
+        <button id="btn">Посчитать</button>
+    <script>
+        const inputs55 = document.querySelectorAll('.inp');//70
+        const result55 = document.querySelector('#result');
+        const btn55 = document.querySelector('#btn');
+        btn55.addEventListener('click', function() {
+            let sum12 = 0;
+            for (let elem55 of inputs55) {
+                sum12 += Number(elem55.value);
+            }
+
+            result55.textContent = sum12;
+        });   
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp56 = document.querySelector('#inp');//71
+        inp56.addEventListener('blur', function() {
+            let sum13 = 0;
+            const digits56 = this.value.split('');
+            for (let digit56 of digits56) {
+                sum13 += Number(digit56);
+            }
+            console.log(sum13);
+        });
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp57 = document.querySelector('#inp');//72
+        inp57.addEventListener('blur', function() {
+            const numbers57 = this.value.split(',');
+            let sum14 = 0;
+            for (let num57 of numbers57) {
+                sum14 += Number(num57);
+            }
+            const average57 = sum14 / numbers57.length;
+            console.log(average57);
+        });
+    </script>
+
+        <input id="fio">
+        <input id="surname">
+        <input id="name">
+        <input id="patronymic">
+    <script>
+        const fio58 = document.querySelector('#fio');//73
+        const surname58 = document.querySelector('#surname');
+        const name58 = document.querySelector('#name');
+        const patronymic58 = document.querySelector('#patronymic');
+        fio58.addEventListener('blur', function() {
+            const parts58 = this.value.split(' ');
+            surname58.value = parts58[0];
+            name58.value = parts58[1];
+            patronymic58.value = parts58[2];
+        });
+    </script>
+
+        <input id="fio">
+    <script>
+        const fio59 = document.querySelector('#fio');//74
+        fio59.addEventListener('blur', function() {
+            const parts59 = this.value.split(' ');
+            for (let i59 = 0; i59 < parts59.length; i59++) {
+                parts59[i59] = parts59[i59][0].toUpperCase() + parts59[i59].slice(1);
+            }
+
+            this.value = parts59.join(' ');
+        });
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp60 = document.querySelector('#inp');//75
+        inp60.addEventListener('blur', function() {
+            const words60 = this.value.trim().split(/\s+/);
+            console.log(this.value.trim() === '' ? 0 : words60.length);
+        });
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp61 = document.querySelector('#inp');//76
+        inp61.addEventListener('blur', function() {
+            const date61 = this.value.split('.');
+            this.value = date61[2] + '-' + date61[1] + '-' + date61[0];
+        });
+    </script>
+
+        <input id="inp">
+        <button id="btn">Проверить</button>
+    <script>
+        const inp62 = document.querySelector('#inp');//77
+        const btn62 = document.querySelector('#btn');
+        btn62.addEventListener('click', function() {
+            const word62 = inp62.value.toLowerCase();
+            const reversed62 = word62.split('').reverse().join('');
+            if (word62 === reversed62) {
+                console.log('Это палиндром');
+            } else {
+                console.log('Это не палиндром');
+            }
+        });
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp63 = document.querySelector('#inp');//78
+        inp63.addEventListener('blur', function() {
+            if (this.value.includes('3')) {
+                console.log('Число содержит цифру 3');
+            } else {
+                console.log('Число не содержит цифру 3');
+            }
+        });
+    </script>
+
+        <p>Первый абзац</p>
+        <p>Второй абзац</p>
+        <p>Третий абзац</p>
+        <button id="btn">Добавить номера</button>
+    <script>
+        const paragraphs64 = document.querySelectorAll('p');//79
+        const btn64 = document.querySelector('#btn');
+        btn64.addEventListener('click', function() {
+            for (let i64 = 0; i64 < paragraphs64.length; i64++) {
+                paragraphs64[i64].textContent += ' ' + (i64 + 1);
+            }
+        });
+    </script>
+
+        <a href="https://google.com">Google</a>
+        <br>
+        <a href="https://youtube.com">YouTube</a>
+    <script>
+        const links65 = document.querySelectorAll('a');//80
+        for (let link65 of links65) {
+            link65.textContent += ' (' + link65.href + ')';
+        }
+    </script>
+
+        <a href="http://example.com">Ссылка 1</a>
+        <br>
+        <a href="https://google.com">Ссылка 2</a>
+    <script>
+        const links66 = document.querySelectorAll('a');//81
+        for (let link66 of links66) {
+            if (link66.getAttribute('href').startsWith('http://')) {
+                link66.textContent += ' →';
+            }
+        }
+    </script>
+
+        <p>2</p>
+        <p>5</p>
+        <p>10</p>
+    <script>
+        const paragraphs67 = document.querySelectorAll('p');//82
+        for (let elem67 of paragraphs67) {
+            elem67.addEventListener('click', function() {
+                this.textContent = Number(this.textContent) ** 2;
+            });
+        }
+    </script>
+
+        <input id="inp">
+    <script>
+        const inp68 = document.querySelector('#inp');//83
+        inp68.addEventListener('blur', function() {
+            const parts68 = this.value.split('.');
+            const date68 = new Date(
+                Number(parts68[2]),
+                Number(parts68[1]) - 1,
+                Number(parts68[0])
+            );
+            const days68 = [
+                'Воскресенье',
+                'Понедельник',
+                'Вторник',
+                'Среда',
+                'Четверг',
+                'Пятница',
+                'Суббота'
+            ];
+            console.log(days68[date68.getDay()]);
+        });
+    </script>
+
+        <input id="inp" value="0">
+        <button id="plus">+1</button>
+        <button id="minus">-1</button>
+    <script>
+        const inp69 = document.querySelector('#inp');//84
+        const plus69 = document.querySelector('#plus');
+        const minus69 = document.querySelector('#minus');
+        plus69.addEventListener('click', function() {
+            inp69.value = Number(inp69.value) + 1;
+        });
+        minus69.addEventListener('click', function() {
+            if (Number(inp69.value) > 0) {
+                inp69.value = Number(inp69.value) - 1;
+            }
+        });
+    </script>
+
+        <input id="inp" value="0">
+        <p>Абзац 1</p>
+        <p>Абзац 2</p>
+        <p>Абзац 3</p>
+    <script>
+        const inp70 = document.querySelector('#inp');//85
+        const paragraphs70 = document.querySelectorAll('p');
+        for (let elem70 of paragraphs70) {
+            elem70.addEventListener('click', function() {
+                inp70.value = Number(inp70.value) + 1;
+            });
+        }
+    </script>
+
+        <div>Очень длинный текст для примера</div>
+        <div>Ещё один длинный текст</div>
+        <div>Третий пример текста</div>
+    <script>
+        const divs71 = document.querySelectorAll('div');//86
+        for (let elem71 of divs71) {
+            elem71.textContent = elem71.textContent.slice(0, 10) + '...';
+        }
+    </script>
+
+        <input id="inp">
+        <button id="btn">Сгенерировать</button>
+    <script>
+        const inp72 = document.querySelector('#inp');//87
+        const btn72 = document.querySelector('#btn');
+        btn72.addEventListener('click', function() {
+            const chars72 = 'abcdefghijklmnopqrstuvwxyz0123456789';
+            let result72 = '';
+            for (let i72 = 0; i72 < 8; i72++) {
+                const random72 = Math.floor(Math.random() * chars72.length);
+                result72 += chars72[random72];
+            }
+            inp72.value = result72;
+        });
+    </script>
+
+        <input id="inp">
+        <button id="btn">Перемешать</button>
+    <script>
+        const inp73 = document.querySelector('#inp');//88
+        const btn73 = document.querySelector('#btn');
+        btn73.addEventListener('click', function() {
+            const chars73 = inp73.value.split('');
+            for (let i73 = chars73.length - 1; i73 > 0; i73--) {
+                const random73 = Math.floor(Math.random() * (i73 + 1));
+                const temp73 = chars73[i73];
+                chars73[i73] = chars73[random73];
+                chars73[random73] = temp73;
+            }
+            inp73.value = chars73.join('');
+        });
+    </script>
+
+        <input id="inp">
+        <button id="btn">Перевести</button>
+        <p id="result"></p>
+    <script>
+        const inp74 = document.querySelector('#inp');//89
+        const btn74 = document.querySelector('#btn');
+        const result74 = document.querySelector('#result');
+        btn74.addEventListener('click', function() {
+            const fahrenheit74 = Number(inp74.value);
+            const celsius74 = (fahrenheit74 - 32) * 5 / 9;
+            result74.textContent = celsius74.toFixed(2) + ' °C';
+        });
+    </script>
+
+        <input id="inp">
+        <button id="btn">Посчитать</button>
+        <p id="result"></p>
+    <script>
+        const inp75 = document.querySelector('#inp');//90
+        const btn75 = document.querySelector('#btn');
+        const result75 = document.querySelector('#result');
+        btn75.addEventListener('click', function() {
+            const num75 = Number(inp75.value);
+            let factorial75 = 1;
+            for (let i75 = 1; i75 <= num75; i75++) {
+                factorial75 *= i75;
+            }
+            result75.textContent = factorial75;
+        });
+    </script>
+
+        <input id="a" placeholder="Коэффициент a">
+        <input id="b" placeholder="Коэффициент b">
+        <input id="c" placeholder="Коэффициент c">
+        <button id="btn">Найти корни</button>
+        <p id="result"></p>
+    <script>
+        const a76 = document.querySelector('#a');//91
+        const b76 = document.querySelector('#b');
+        const c76 = document.querySelector('#c');
+        const btn76 = document.querySelector('#btn');
+        const result76 = document.querySelector('#result');
+        btn76.addEventListener('click', function() {
+            const numA76 = Number(a76.value);
+            const numB76 = Number(b76.value);
+            const numC76 = Number(c76.value);
+            if (numA76 === 0) {
+                result76.textContent = 'Коэффициент a не должен быть равен нулю';
+                return;
+            }
+            const discriminant76 = numB76 ** 2 - 4 * numA76 * numC76;
+            if (discriminant76 > 0) {
+                const x176 = (-numB76 + Math.sqrt(discriminant76)) / (2 * numA76);
+                const x276 = (-numB76 - Math.sqrt(discriminant76)) / (2 * numA76);
+                result76.textContent = 'x1 = ' + x176 + ', x2 = ' + x276;
+            } else if (discriminant76 === 0) {
+                const x76 = -numB76 / (2 * numA76);
+                result76.textContent = 'Один корень: x = ' + x76;
+            } else {
+                result76.textContent = 'Действительных корней нет';
+            }
+        });
+    </script>
+</body>
+</html>

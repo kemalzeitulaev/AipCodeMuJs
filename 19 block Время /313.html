@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title></title>
+</head>
+<body>
+    <script> 
+        let date = new Date();
+        console.log(date.getDate());
+
+        let date2 = new Date();
+        console.log(date2.getMonth() + 1);
+
+        let date3 = new Date();
+        console.log(date3.getFullYear());
+    </script>
+
+    <script> 
+        function addZero(num) {
+            if (num >= 0 && num <= 9) {
+                return '0' + num;
+            } else {
+                return num;
+            }
+        }
+
+        let date4 = new Date();
+
+        console.log(
+            addZero(date4.getHours()) + ':' +
+            addZero(date4.getMinutes()) + ':' +
+            addZero(date4.getSeconds()) + ' ' +
+            addZero(date4.getDate()) + '.' +
+            addZero(date4.getMonth() + 1) + '.' +
+            date4.getFullYear()
+        );
+    </script>
+
+    <script> 
+        let str5 = '2025-12-31';
+        let arr5 = str5.split('-');
+        let result5 = arr5[2] + '.' + arr5[1] + '.' + arr5[0];
+        console.log(result5); // 31.12.2025
+
+        let str6 = '2025-12-31';
+        let result6 = str6.split('-').reverse().join('.');
+        console.log(result6); // 31.12.2025
+    </script>
+
+    <script> 
+        let date7 = new Date();
+        console.log(date7.getDay());
+
+        let date8 = new Date();
+        let day8 = date8.getDay();
+        if (day8 === 0 || day8 === 6) {
+            console.log('Сегодня выходной день');
+        } else {
+            console.log('Сегодня рабочий день');
+        }
+
+        let date9 = new Date();
+        let day9 = date9.getDay();
+        let days9 = 7 - day9;
+        if (days9 === 7) {
+            days9 = 0;
+        }
+        console.log('До воскресенья осталось дней: ' + days9);
+    </script>
+
+    <script> 
+        let date10 = new Date(2008, 6, 17);
+        let day10 = date10.getDay();
+        let days10 = ['вс', 'пн', 'вт', 'ср', 'чт', 'пт', 'сб'];
+        console.log(days10[day10]);
+    </script>
+
+    <script> 
+        let date5 = new Date(2025, 0, 1);
+        console.log(date5.getTime());
+    </script>
+
+    <script> 
+        let date11 = new Date(1988, 2, 1);
+        let date12 = new Date(2000, 0, 10);
+        let diff11 = date12.getTime() - date11.getTime();
+        let days11 = diff11 / (1000 * 60 * 60 * 24);
+        console.log(days11);
+
+        let birth11 = new Date(2008, 6, 17);
+        let now11 = new Date();
+        let months11 = (now11.getFullYear() - birth11.getFullYear()) * 12 + now11.getMonth() - birth11.getMonth();
+        if (now11.getDate() < birth11.getDate()) {
+            months11--;
+        }
+        console.log(months11);
+    </script>
+
+    <script> 
+        let date13 = new Date(2000, 8, 1);
+        let date14 = new Date(2010, 1, 15);
+        let diff12 = date14 - date13;
+        console.log(diff12);
+
+        let date15 = new Date(2000, 8, 1);
+        let date16 = new Date(2010, 1, 15);
+        let diff13 = date16 - date15;
+        let days12 = diff13 / (1000 * 60 * 60 * 24);
+        console.log(days12);
+
+        let date17 = new Date(2000, 8, 1);
+        let date18 = new Date(2010, 1, 15);
+        let diff14 = date18 - date17;
+        let months12 = diff14 / (1000 * 60 * 60 * 24 * 30);
+        console.log(months12);
+
+        let date19 = new Date(2000, 8, 1);
+        let date20 = new Date(2010, 1, 15);
+        let diff15 = date20 - date19;
+        let years12 = diff15 / (1000 * 60 * 60 * 24 * 365);
+        console.log(years12);
+    </script>
+
+    <script>
+        let date21 = new Date(2018, 1, 35);//07.03.2018
+
+        let date22 = new Date(2018, 15, 1);//01.04.2019
+
+        let date23 = new Date(2018, 3, 31);//01.05.2018
+
+        let date24 = new Date(2018, 1, 31);//03.03.2018
+
+        let date25 = new Date(2018, 12, 33);//02.02.2019
+
+        let date26 = new Date(2018, 33, 33);//02.11.2020
+
+        let date27 = new Date(2018, 5, 0);//31.05.2018
+
+        let date28 = new Date(2018, 0, 0);//31.12.2017
+
+        let date29 = new Date(2018, -12, -33);//28.11.2016
+
+        let date30 = new Date(2018, 0, 1, 23, 0, 60);//01.01.2018, 23:01:00
+
+        let date31 = new Date(2018, 0, 1, 23, 60, 0);//02.01.2018, 00:00:00
+
+        let date32 = new Date(2018, 0, 1, 100, 100, 100);//05.01.2018, 05:41:40
+    </script>
+
+    <script> 
+        function getLastDay(num11, year11) {
+            let date33 = new Date(year11, num11, 0);
+            return date33.getDate();
+        }
+        console.log(getLastDay(3, 2025)); 
+        console.log(getLastDay(2, 2025)); 
+        console.log(getLastDay(1, 2024)); 
+
+        let date34 = new Date(2025, 5, 0);
+        let day11 = date34.getDay();
+        let days13 = ['воскресенье', 'понедельник', 'вторник', 'среда',
+            'четверг', 'пятница', 'суббота'];
+        console.log(days13[day11]); 
+    </script>
+
+    <script> 
+        function isLeap(year11) {
+            let date35 = new Date(year11, 2, 0);
+            if (date35.getDate() == 29) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        console.log(isLeap(2020)); 
+        console.log(isLeap(2021)); 
+        console.log(isLeap(2024)); 
+        console.log(isLeap(1900)); 
+    </script>
+
+    <script> 
+        function checkDate(year12, month12, day12) {
+            let date36 = new Date(year12, month12, day12);
+            if (date36.getFullYear() == year12 &&
+                date36.getMonth() == month12 &&
+                date36.getDate() == day12) {
+                return true;
+            } else {
+                return false;
+            }
+        }
+        console.log(checkDate(2025, 0, 31)); // true
+        console.log(checkDate(2025, 0, 32)); // false
+        console.log(checkDate(2024, 1, 29)); // true
+        console.log(checkDate(2025, 1, 29)); // false
+    </script>
+
+    <script> 
+        let now12 = new Date();
+        let date37 = new Date(now12.getFullYear(), 11, 31);
+        let day12 = date37.getDay();
+        let days14 = ['воскресенье', 'понедельник', 'вторник',
+            'среда', 'четверг', 'пятница', 'суббота'];
+        console.log(days14[day12]);
+    </script>
+
+    <script> 
+        let date38 = new Date(2026, -1, 1);
+        console.log(date38);
+
+        let now13 = new Date();
+        let date39 = new Date(
+            now13.getFullYear(),
+            now13.getMonth() - 1,
+            now13.getDate()
+        );
+        let day13 = date39.getDay();
+        let days15 = ['воскресенье', 'понедельник', 'вторник',
+            'среда', 'четверг', 'пятница', 'суббота'];
+        console.log(days15[day13]);
+    </script>
+
+    <script> 
+        let now14 = new Date();
+        let date40 = new Date(now14.getFullYear() + 1, 11, 31);
+        let day14 = date40.getDay();
+        let days1ф = ['воскресенье', 'понедельник', 'вторник',
+            'среда', 'четверг', 'пятница', 'суббота'];
+
+        console.log(days1ф[day14]);
+        let now15 = new Date();
+        let date41 = new Date(
+            now15.getFullYear() + 1,
+            now15.getMonth(),
+            now15.getDate()
+        );
+
+        let day15 = date41.getDay();
+        let days1ы = ['воскресенье', 'понедельник', 'вторник',
+            'среда', 'четверг', 'пятница', 'суббота'];
+        console.log(days1ы[day15]);
+        let now16 = new Date();
+        let date42 = new Date(
+            now16.getFullYear() - 1,
+            now16.getMonth(),
+            now16.getDate()
+        );
+        let day16 = date42.getDay();
+        let days16 = ['воскресенье', 'понедельник', 'вторник',
+            'среда', 'четверг', 'пятница', 'суббота'];
+        console.log(days16[day16]);
+    </script>
+
+    <script> 
+        let now17 = new Date();
+        let date43 = new Date(now17.getFullYear(), 0, 1);
+        let date44 = new Date(now17.getFullYear(), 8, 10)
+        let diff16 = date44 - date43;
+        let days19 = diff16 / (1000 * 60 * 60 * 24);
+        console.log(days19);
+
+        let now18 = new Date();
+        let date45 = new Date(now18.getFullYear(), now18.getMonth(), 20);
+        let date46 = new Date(now18.getFullYear(), now18.getMonth() + 1, 10);
+        let diff17 = date46 - date45;
+        let days18 = diff17 / (1000 * 60 * 60 * 24);
+        console.log(days18);
+    </script>
+
+    <script> 
+        let now19 = new Date();
+        let date47 = new Date(
+            now19.getFullYear(),
+            now19.getMonth(),
+            now19.getDate() - 1,
+            12
+        );
+        let diff18 = now19 - date47;
+        let hours11 = diff18 / (1000 * 60 * 60);
+        console.log(hours11);
+    </script>
+
+    <script> 
+        let now20 = new Date();
+        let date49 = new Date(
+            now20.getFullYear(),
+            now20.getMonth(),
+            now20.getDate()
+        );
+        let diff19 = now20 - date49;
+        let hours12 = diff19 / (1000 * 60 * 60);
+        console.log(hours12);
+    </script>
+
+    <script> 
+        let now21 = new Date();
+        let date51 = new Date(
+            now21.getFullYear(),
+            now21.getMonth(),
+            now21.getDate() + 1
+        );
+        let diff20 = date51 - now21;
+        let hours13 = diff20 / (1000 * 60 * 60);
+        console.log(hours13);
+    </script>
+
+    <script> 
+        let now22 = new Date();
+        let count52 = 0;
+        for (let year13 = 2000; year13 <= now22.getFullYear(); year13++) {
+            let date52 = new Date(year13, 0, 1);
+            let day17 = date52.getDay();
+            if (day17 == 0 || day17 == 6) {
+                count52++;
+                console.log(year13);
+            }
+        }
+        console.log('Всего: ' + count52);
+    </script>
+
+    <script> 
+        let now23 = new Date();
+        let date53 = new Date(
+            now23.getFullYear(),
+            now23.getMonth(),
+            now23.getDate()
+        );
+        let diff21 = now23 - date53;
+        let seconds11 = diff21 / 1000;
+        console.log(seconds11);
+
+        let now24 = new Date();
+        let date54 = new Date(
+            now24.getFullYear(),
+            now24.getMonth(),
+            now24.getDate() + 1
+        );
+        let diff22 = date54 - now24;
+        let seconds12 = diff22 / 1000;
+        console.log(seconds12);
+
+
+        let now25 = new Date();
+        let date55 = new Date(now25.getFullYear() + 1, 0, 1);
+        let date56 = new Date(now25.getFullYear(), now25.getMonth(), now25.getDate());
+        let diff23 = date55 - date56;
+        let days17 = diff23 / (1000 * 60 * 60 * 24);
+        console.log(days17);
+
+        let now26 = new Date();
+        let count53 = 0;
+        for (let month13 = 0; month13 <= 11; month13++) {
+            let date57 = new Date(now26.getFullYear(), month13, 13);
+            if (date57.getDay() == 5) {
+                count53++;
+            }
+        }
+        console.log(count53);
+
+        let now27 = new Date();
+        let date58 = new Date(
+            now27.getFullYear(),
+            now27.getMonth() - 3,
+            now27.getDate()
+        );
+        console.log(date58.getFullYear());
+
+        let now28 = new Date();
+        let date59 = new Date(
+            now28.getFullYear(),
+            now28.getMonth() + 1,
+            0
+        );
+
+        let day18 = date59.getDay();
+        let days20 = [
+            'воскресенье',
+            'понедельник',
+            'вторник',
+            'среда',
+            'четверг',
+            'пятница',
+            'суббота'
+        ];
+        console.log(days20[day18]);
+
+        let now29 = new Date();
+        let date60 = new Date(now29.getFullYear(), 2, 0);
+        if (date60.getDate() == 29) {
+            console.log('високосный');
+        } else {
+            console.log('обычный');
+        }
+
+        let now30 = new Date();
+        let year14 = now30.getFullYear() - 1;
+        while (true) {
+            let date61 = new Date(year14, 2, 0);
+            if (date61.getDate() == 29) {
+                console.log(year14);
+                break;
+            }
+            year14--;
+        }
+
+        let now31 = new Date();
+        let year15 = now31.getFullYear() + 1;
+        while (true) {
+            let date62 = new Date(year15, 2, 0);
+            if (date62.getDate() == 29) {
+                console.log(year15);
+                break;
+            }
+            year15++;
+        }
+    </script>
+
+    <script> 
+        let date63 = '2020-11-30';
+        let date64 = '2020-12-01';
+        if (date63 > date64) {
+            console.log('Первая дата больше');
+        } else if (date63 < date64) {
+            console.log('Вторая дата больше');
+        } else {
+            console.log('Даты равны');
+        }
+    </script>
+
+    <script> 
+        let date65 = '09-21';
+        let date66 = '09-23';
+        if (date65 > date66) {
+            console.log('Первая дата больше');
+        } else if (date65 < date66) {
+            console.log('Вторая дата больше');
+        } else {
+            console.log('Даты равны');
+        }
+    </script>
+
+    <script> 
+        let date67 = '08-20';
+        if (date67 >= '01-20' && date67 <= '02-18') {
+            console.log('Водолей');
+        } else if (date67 >= '02-19' && date67 <= '03-20') {
+            console.log('Рыбы');
+        } else if (date67 >= '03-21' && date67 <= '04-19') {
+            console.log('Овен');
+        } else if (date67 >= '04-20' && date67 <= '05-20') {
+            console.log('Телец');
+        } else if (date67 >= '05-21' && date67 <= '06-20') {
+            console.log('Близнецы');
+        } else if (date67 >= '06-21' && date67 <= '07-22') {
+            console.log('Рак');
+        } else if (date67 >= '07-23' && date67 <= '08-22') {
+            console.log('Лев');
+        } else if (date67 >= '08-23' && date67 <= '09-22') {
+            console.log('Дева');
+        } else if (date67 >= '09-23' && date67 <= '10-22') {
+            console.log('Весы');
+        } else if (date67 >= '10-23' && date67 <= '11-21') {
+            console.log('Скорпион');
+        } else if (date67 >= '11-22' && date67 <= '12-21') {
+            console.log('Стрелец');
+        } else if (date67 >= '12-22' || date67 <= '01-19') {
+            console.log('Козерог');
+        }
+    </script>
+    
+    <script> 
+        let now68 = new Date();
+        let noon68 = new Date(
+            now68.getFullYear(),
+            now68.getMonth(),
+            now68.getDate(),
+            12
+        );
+        console.log(now68 > noon68);
+
+        let now69 = new Date();
+        let middle69 = new Date(
+            now69.getFullYear(),
+            now69.getMonth(),
+            15
+        );
+        console.log(now69 > middle69);
+    </script>
+</body>
+</html>

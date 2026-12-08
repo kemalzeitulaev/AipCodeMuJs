@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title></title>
+</head>
+<body>
+<script> // 298
+'use strict';
+{
+	let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+	let [name, surname, department, position, salary] = arr;
+	console.log(name, surname, department, position, salary);
+}
+</script>
+
+<script> // 299
+'use strict';
+{
+	function func() {
+		return ['John', 'Smit', 'development', 'programmer', 2000];
+	}
+	let [name, surname, department, position, salary] = func();
+	console.log(name, surname, department, position, salary);
+}
+</script>
+
+<script> // 300
+'use strict';
+{
+	let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+	let [, , department, position] = arr;
+	console.log(department, position);
+}
+</script>
+
+<script> // 302
+'use strict';
+{
+	let arr = ['John', 'Smit', 'development', 'programmer', 2000];
+	let [name, surname, ...info] = arr;
+	console.log(name, surname, info);
+}
+</script>
+
+<script> // 303
+'use strict';
+{
+	let arr = ['John', 'Smit', 'development', 'programmer'];
+	let [name, surname, department, position = 'trainee'] = arr;
+	console.log(name, surname, department, position);
+}
+</script>
+
+<script> // 304
+'use strict';
+{
+	function getYear() {
+		return (new Date).getFullYear();
+	}
+	function getMonth() {
+		return (new Date).getMonth() + 1;
+	}
+	function getDay() {
+		return (new Date).getDate();
+	}
+	let arr = [];
+	let [year = getYear(), month = getMonth(), day = getDay()] = arr;
+	console.log(year, month, day);
+}
+</script>
+
+<script> // 306
+'use strict';
+{
+	let options = {
+		color: 'red',
+		width: 400,
+		height: 500,
+	};
+	let {color, width, height} = options;
+	console.log(color, width, height);
+}
+</script>
+
+<script> // 307
+'use strict';
+{
+	let options = {
+		color: 'red',
+		width: 400,
+		height: 500,
+	};
+	let {color: c, width: w, height: h} = options;
+	console.log(c, w, h);
+}
+</script>
+
+<script> // 308
+'use strict';
+{
+	let options = {
+		width: 400,
+		height: 500,
+	};
+	let {color = 'black', width, height} = options;
+	console.log(color, width, height);
+}
+</script>
+
+<script> // 309
+'use strict';
+{
+	let options = {
+		width: 400,
+		height: 500,
+	};
+	let {color: c = 'black', width: w, height: h} = options;
+	console.log(c, w, h);
+}
+</script>
+
+<script> // 311 (1)
+'use strict';
+{
+	function func([name, surname, department, position, salary]) {
+		console.log(name, surname, department, position, salary);
+	}
+	func(['John', 'Smit', 'development', 'programmer', 2000]);
+}
+</script>
+
+<script> // 311 (2)
+'use strict';
+{
+	function func([name, surname, info]) {
+		console.log(name, surname, info);
+	}
+	func(['John', 'Smit', 'development', 'programmer', 2000]);
+}
+</script>
+
+<script> // 311 (3)
+'use strict';
+{
+	function func([name, surname, department, position = 'junior']) {
+		console.log(name, surname, department, position);
+	}
+	func(['John', 'Smit', 'development']);
+}
+</script>
+
+<script> // 311 (4)
+'use strict';
+{
+	function func(department, [name, surname], [year, month, day]) {
+		console.log(department, name, surname, year, month, day);
+	}
+	func('development', ['John', 'Smit'], [2018, 12, 31]);
+}
+</script>
+
+<script> // 312 (1)
+'use strict';
+{
+	function func({color, width, height}) {
+		console.log(color, width, height);
+	}
+	func({color: 'red', width: 400, height: 500});
+}
+</script>
+
+<script> // 312 (2)
+'use strict';
+{
+	function func({color = 'black', width, height}) {
+		console.log(color, width, height);
+	}
+	func({color: 'red', width: 400, height: 500});
+}
+</script>
+</body>
+</html>
