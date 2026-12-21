@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Формы</title>
+</head>
+<body>
+
+<textarea id="ta-398">Текст 398</textarea>
+<p id="p-398"></p>
+<script> // 398 (1)
+'use strict';
+{
+	let ta = document.querySelector('#ta-398');
+	let p = document.querySelector('#p-398');
+	ta.addEventListener('blur', function() {
+		p.textContent = ta.value;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-399-1" value="399.1">
+<button id="btn-399-1">Заблокировать</button>
+<script> // 399 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp-399-1');
+	let btn = document.querySelector('#btn-399-1');
+	btn.addEventListener('click', function() {
+		inp.disabled = true;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-399-2" value="399.2">
+<button id="btn-399-2-lock">Заблокировать</button>
+<button id="btn-399-2-unlock">Разблокировать</button>
+<script> // 399 (2)
+'use strict';
+{
+	let inp = document.querySelector('#inp-399-2');
+	let lockBtn = document.querySelector('#btn-399-2-lock');
+	let unlockBtn = document.querySelector('#btn-399-2-unlock');
+	lockBtn.addEventListener('click', function() {
+		inp.disabled = true;
+	});
+	unlockBtn.addEventListener('click', function() {
+		inp.disabled = false;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-399-3" value="399.3">
+<button id="btn-399-3">Проверить disabled</button>
+<script> // 399 (3)
+'use strict';
+{
+	let inp = document.querySelector('#inp-399-3');
+	let btn = document.querySelector('#btn-399-3');
+	btn.addEventListener('click', function() {
+		console.log('399.3 disabled:', inp.disabled);
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="cb-400-1">
+<button id="btn-400-1-on">Отметить</button>
+<button id="btn-400-1-off">Снять</button>
+<script> // 400 (1)
+'use strict';
+{
+	let cb = document.querySelector('#cb-400-1');
+	let btnOn = document.querySelector('#btn-400-1-on');
+	let btnOff = document.querySelector('#btn-400-1-off');
+	btnOn.addEventListener('click', function() {
+		cb.checked = true;
+	});
+	btnOff.addEventListener('click', function() {
+		cb.checked = false;
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="cb-400-2">
+<button id="btn-400-2">Проверить</button>
+<p id="p-400-2"></p>
+<script> // 400 (2)
+'use strict';
+{
+	let cb = document.querySelector('#cb-400-2');
+	let btn = document.querySelector('#btn-400-2');
+	let p = document.querySelector('#p-400-2');
+	btn.addEventListener('click', function() {
+		p.textContent = cb.checked ? 'привет' : 'пока';
+	});
+}
+</script>
+
+<hr>
+
+<!-- 401 (1): Инверсия логического свойства elem.disabled = !elem.disabled переключает булево значение на противоположное при каждом клике -->
+<input type="checkbox" id="cb-401-2">
+<button id="btn-401-2">Переключить чекбокс</button>
+<script> // 401 (1, 2)
+'use strict';
+{
+	let cb = document.querySelector('#cb-401-2');
+	let btn = document.querySelector('#btn-401-2');
+	btn.addEventListener('click', function() {
+		cb.checked = !cb.checked;
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-402">
+	<input type="radio" name="radio402" value="1" checked> 1
+	<input type="radio" name="radio402" value="2"> 2
+	<input type="radio" name="radio402" value="3"> 3
+	<button id="btn-402">Показать выбранное</button>
+	<p id="p-402"></p>
+</div>
+<script> // 402 (1)
+'use strict';
+{
+	let radios = document.querySelectorAll('#box-402 input[type="radio"]');
+	let btn = document.querySelector('#btn-402');
+	let p = document.querySelector('#p-402');
+	btn.addEventListener('click', function() {
+		for (let radio of radios) {
+			if (radio.checked) {
+				p.textContent = radio.value;
+			}
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-403-1" placeholder="403.1 change">
+<p id="p-403-1"></p>
+<script> // 403 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp-403-1');
+	let p = document.querySelector('#p-403-1');
+	inp.addEventListener('change', function() {
+		p.textContent = this.value;
+	});
+}
+</script>
+
+<hr>
+
+<input type="checkbox" id="cb-403-2">
+<span id="span-403-2"></span>
+<script> // 403 (2, 3)
+// 403 (3): blur срабатывает при любой потере фокуса, а change — только если значение инпута изменилось (для чекбоксов и select — сразу при изменении).
+'use strict';
+{
+	let cb = document.querySelector('#cb-403-2');
+	let span = document.querySelector('#span-403-2');
+	cb.addEventListener('change', function() {
+		span.textContent = String(this.checked);
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-403-4" placeholder="403.4 (<5 зел, >=5 красн)">
+<script> // 403 (4)
+'use strict';
+{
+	let inp = document.querySelector('#inp-403-4');
+	inp.addEventListener('change', function() {
+		if (this.value.length < 5) {
+			this.style.borderColor = 'green';
+		} else {
+			this.style.borderColor = 'red';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-404-1" placeholder="404.1 (5 символов)">
+<p id="p-404-1"></p>
+<script> // 404 (1)
+'use strict';
+{
+	let inp = document.querySelector('#inp-404-1');
+	let p = document.querySelector('#p-404-1');
+	inp.addEventListener('input', function() {
+		if (this.value.length >= 5) {
+			p.textContent = 'Достигнута длина 5 символов';
+		} else {
+			p.textContent = '';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-404-2" placeholder="404.2 (макс 5)">
+<p id="p-404-2">Осталось: 5</p>
+<script> // 404 (2)
+'use strict';
+{
+	let inp = document.querySelector('#inp-404-2');
+	let p = document.querySelector('#p-404-2');
+	inp.addEventListener('input', function() {
+		let diff = 5 - this.value.length;
+		if (diff >= 0) {
+			p.textContent = 'Осталось: ' + diff;
+		} else {
+			p.textContent = 'Превышено на: ' + Math.abs(diff);
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-405-1" placeholder="405.1 (2 симв)">
+<input id="inp-405-2" placeholder="405.2 (2 симв)">
+<script> // 405 (1)
+'use strict';
+{
+	let inp1 = document.querySelector('#inp-405-1');
+	let inp2 = document.querySelector('#inp-405-2');
+	inp1.addEventListener('input', function() {
+		if (this.value.length === 2) {
+			inp2.focus();
+		}
+	});
+	inp2.addEventListener('input', function() {
+		if (this.value.length === 2) {
+			this.blur();
+		}
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-406-1">
+	<textarea></textarea>
+	<div></div>
+</div>
+<script> // 406 (1) - исправлено: textarea.value вместо textarea.textContent
+'use strict';
+{
+	let box = document.querySelector('#box-406-1');
+	let textarea = box.querySelector('textarea');
+	let div = box.querySelector('div');
+
+	textarea.addEventListener('blur', function() {
+		div.textContent = textarea.value;
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-406-2">
+	<input type="checkbox" id="checkbox-406-2">
+	<div id="div-406-2"></div>
+	<button id="button-406-2">button</button>
+</div>
+<script> // 406 (2) - исправлено: querySelector вместо querySelectorAll, button вместо btn, textContent вместо value
+'use strict';
+{
+	let checkbox = document.querySelector('#checkbox-406-2');
+	let button = document.querySelector('#button-406-2');
+	let div = document.querySelector('#div-406-2');
+
+	button.addEventListener('click', function() {
+		if (checkbox.checked) {
+			div.textContent = '111';
+		} else {
+			div.textContent = '222';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-406-3">
+	<input type="checkbox">
+	<button>button</button>
+</div>
+<script> // 406 (3) - исправлено: === вместо =
+'use strict';
+{
+	let box = document.querySelector('#box-406-3');
+	let checkbox = box.querySelector('[type="checkbox"]');
+	let button = box.querySelector('button');
+
+	button.addEventListener('click', function() {
+		if (checkbox.checked === true) {
+			console.log('+++');
+		} else {
+			console.log('---');
+		}
+	});
+}
+</script>
+
+</body>
+</html>

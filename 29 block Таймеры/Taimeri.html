@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Таймеры</title>
+</head>
+<body>
+
+<script> // 444 (1)
+'use strict';
+{
+	setInterval(function() {
+		console.log('444.1: прошло 3 секунды');
+	}, 3000);
+}
+</script>
+
+<script> // 445 (1)
+'use strict';
+{
+	let num = 100;
+	setInterval(function() {
+		console.log('445.1:', --num);
+	}, 1000);
+}
+</script>
+
+<script> // 446 (1)
+'use strict';
+{
+	let num = 10;
+	let timerId = setInterval(function() {
+		console.log('446.1:', --num);
+		if (num <= 0) {
+			clearInterval(timerId);
+		}
+	}, 1000);
+}
+</script>
+
+<button id="btn-447">447/448: Запустить отсчет от 100</button>
+<script> // 447 (1) и 448 (1)
+'use strict';
+{
+	let btn = document.querySelector('#btn-447');
+	btn.addEventListener('click', function func() {
+		let num = 100;
+		let timerId = setInterval(function() {
+			console.log('447/448:', --num);
+			if (num <= 0) {
+				clearInterval(timerId);
+			}
+		}, 1000);
+		this.removeEventListener('click', func);
+	});
+}
+</script>
+
+<hr>
+
+<button id="start-449-1">449.1: Старт</button>
+<button id="stop-449-1">449.1: Стоп</button>
+<script> // 449 (1)
+'use strict';
+{
+	let start = document.querySelector('#start-449-1');
+	let stop = document.querySelector('#stop-449-1');
+	let num = 100;
+	let timerId;
+
+	start.addEventListener('click', function() {
+		timerId = setInterval(function() {
+			console.log('449.1:', --num);
+			if (num <= 0) {
+				clearInterval(timerId);
+			}
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<input type="submit" id="start-449-2" value="449.2 start">
+<input type="submit" id="stop-449-2" value="449.2 stop">
+<script> // 449 (2) - исправлено: timerId объявлен снаружи обработчиков
+'use strict';
+{
+	let start = document.querySelector('#start-449-2');
+	let stop = document.querySelector('#stop-449-2');
+	let timerId;
+
+	start.addEventListener('click', function() {
+		timerId = setInterval(function() {
+			let date = new Date();
+			console.log('449.2:', date.getMinutes() + ' ' + date.getSeconds());
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<input type="submit" id="start-449-3" value="449.3 start">
+<input type="submit" id="stop-449-3" value="449.3 stop">
+<script> // 449 (3) - исправлено: убрано повторное let внутри start
+'use strict';
+{
+	let start = document.querySelector('#start-449-3');
+	let stop = document.querySelector('#stop-449-3');
+	let timerId;
+
+	start.addEventListener('click', function() {
+		timerId = setInterval(function() {
+			let date = new Date();
+			console.log('449.3:', date.getMinutes() + ' ' + date.getSeconds());
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<input type="submit" id="start-449-4" value="449.4 start">
+<input type="submit" id="stop-449-4" value="449.4 stop">
+<script> // 449 (4) - исправлено: добавлен # в селекторы и сохранение результата setInterval в timerId
+'use strict';
+{
+	let start = document.querySelector('#start-449-4');
+	let stop = document.querySelector('#stop-449-4');
+	let timerId;
+
+	start.addEventListener('click', function() {
+		timerId = setInterval(function() {
+			let date = new Date();
+			console.log('449.4:', date.getMinutes() + ' ' + date.getSeconds());
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<input type="submit" id="start-449-5" value="449.5 start">
+<input type="submit" id="stop-449-5" value="449.5 stop">
+<script> // 449 (5) - исправлено: селекторы с #, убрано let перед timerId, передан timerId в clearInterval
+'use strict';
+{
+	let start = document.querySelector('#start-449-5');
+	let stop = document.querySelector('#stop-449-5');
+	let timerId;
+
+	start.addEventListener('click', function() {
+		timerId = setInterval(function() {
+			let date = new Date();
+			console.log('449.5:', date.getMinutes() + ' ' + date.getSeconds());
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<input type="submit" id="start-449-6" value="449.6 start">
+<input type="submit" id="stop-449-6" value="449.6 stop">
+<script> // 449 (6) - отвязывание и обратное привязывание обработчика
+'use strict';
+{
+	let start = document.querySelector('#start-449-6');
+	let stop = document.querySelector('#stop-449-6');
+	let timerId;
+
+	function startTimer() {
+		timerId = setInterval(function() {
+			let date = new Date();
+			console.log('449.6:', date.getMinutes() + ' ' + date.getSeconds());
+		}, 1000);
+		start.removeEventListener('click', startTimer);
+	}
+
+	start.addEventListener('click', startTimer);
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+		start.addEventListener('click', startTimer);
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-450" value="10">
+<script> // 450 (1, 2, 3)
+// 450 (1): Number нужен, потому что elem.value — строка. Без Number сложение + 1 выполняло бы конкатенацию строк ('1' + 1 -> '11').
+'use strict';
+{
+	let elem = document.querySelector('#inp-450');
+	let timerId = setInterval(function() {
+		elem.value = Number(elem.value) - 1;
+		if (Number(elem.value) <= 0) {
+			clearInterval(timerId);
+		}
+	}, 1000);
+}
+</script>
+
+<hr>
+
+<input type="button" id="elem-451" value="1">
+<script> // 451 (1)
+// Объяснение ошибки: внутри анонимной функции setInterval контекст this потерян (в нестрогом режиме это window, в строгом — undefined).
+// Поэтому this.value не изменяет значение кнопки. Решение: сохранить this в переменную self (или использовать стрелочную функцию / elem.value).
+'use strict';
+{
+	let elem = document.querySelector('#elem-451');
+
+	elem.addEventListener('click', function() {
+		let self = this;
+		setInterval(function() {
+			self.value = Number(self.value) + 1;
+		}, 1000);
+	});
+}
+</script>
+
+<hr>
+
+<p id="p-452-1">0</p>
+<button id="btn-452-1">452.1: Увеличивать на 1</button>
+<script> // 452 (1)
+'use strict';
+{
+	let p = document.querySelector('#p-452-1');
+	let btn = document.querySelector('#btn-452-1');
+	btn.addEventListener('click', function func() {
+		setInterval(function() {
+			p.textContent = Number(p.textContent) + 1;
+		}, 1000);
+		this.removeEventListener('click', func);
+	});
+}
+</script>
+
+<hr>
+
+<p id="p-452-2">10</p>
+<button id="btn-452-2">452.2: Уменьшать до 0</button>
+<script> // 452 (2)
+'use strict';
+{
+	let p = document.querySelector('#p-452-2');
+	let btn = document.querySelector('#btn-452-2');
+	btn.addEventListener('click', function func() {
+		let timerId = setInterval(function() {
+			let val = Number(p.textContent) - 1;
+			p.textContent = val;
+			if (val <= 0) {
+				clearInterval(timerId);
+			}
+		}, 1000);
+		this.removeEventListener('click', func);
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-452-3" value="2">
+<script> // 452 (3)
+'use strict';
+{
+	let inp = document.querySelector('#inp-452-3');
+	setInterval(function() {
+		let num = Number(inp.value);
+		inp.value = num * num;
+	}, 1000);
+}
+</script>
+
+<hr>
+
+<input id="inp-452-4" placeholder="452.4: введите число">
+<p id="p-452-4"></p>
+<script> // 452 (4)
+'use strict';
+{
+	let inp = document.querySelector('#inp-452-4');
+	let p = document.querySelector('#p-452-4');
+	let timerId;
+
+	inp.addEventListener('blur', function() {
+		clearInterval(timerId);
+		let num = Number(this.value);
+		p.textContent = num;
+		timerId = setInterval(function() {
+			num--;
+			p.textContent = num;
+			if (num <= 0) {
+				clearInterval(timerId);
+			}
+		}, 1000);
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-452-5" placeholder="452.5: введите число">
+<button id="btn-452-5">Запустить отсчет</button>
+<p id="p-452-5"></p>
+<script> // 452 (5)
+'use strict';
+{
+	let inp = document.querySelector('#inp-452-5');
+	let btn = document.querySelector('#btn-452-5');
+	let p = document.querySelector('#p-452-5');
+	let timerId;
+
+	btn.addEventListener('click', function() {
+		clearInterval(timerId);
+		let num = Number(inp.value);
+		p.textContent = num;
+		timerId = setInterval(function() {
+			num--;
+			p.textContent = num;
+			if (num <= 0) {
+				clearInterval(timerId);
+			}
+		}, 1000);
+	});
+}
+</script>
+
+<hr>
+
+<p id="p-452-6">0</p>
+<button id="start-452-6">452.6: Старт</button>
+<button id="stop-452-6">452.6: Стоп</button>
+<script> // 452 (6)
+'use strict';
+{
+	let p = document.querySelector('#p-452-6');
+	let start = document.querySelector('#start-452-6');
+	let stop = document.querySelector('#stop-452-6');
+	let timerId;
+	let count = 0;
+
+	start.addEventListener('click', function() {
+		clearInterval(timerId);
+		timerId = setInterval(function() {
+			count++;
+			p.textContent = count;
+		}, 1000);
+	});
+
+	stop.addEventListener('click', function() {
+		clearInterval(timerId);
+	});
+}
+</script>
+
+<hr>
+
+<p id="p-452-7" style="color: red;">452.7: Мигающий абзац (красный/зеленый)</p>
+<script> // 452 (7)
+'use strict';
+{
+	let p = document.querySelector('#p-452-7');
+	setInterval(function() {
+		p.style.color = (p.style.color === 'red') ? 'green' : 'red';
+	}, 1000);
+}
+</script>
+
+<hr>
+
+<p id="clock-452-8">00:00:00</p>
+<script> // 452 (8)
+'use strict';
+{
+	let clock = document.querySelector('#clock-452-8');
+
+	function addZero(num) {
+		return num < 10 ? '0' + num : String(num);
+	}
+
+	function updateClock() {
+		let date = new Date();
+		let h = addZero(date.getHours());
+		let m = addZero(date.getMinutes());
+		let s = addZero(date.getSeconds());
+		clock.textContent = h + ':' + m + ':' + s;
+	}
+
+	updateClock();
+	setInterval(updateClock, 1000);
+}
+</script>
+
+<hr>
+
+<p id="p-453">453.1: Ждем 10 секунд...</p>
+<script> // 453 (1)
+'use strict';
+{
+	let p = document.querySelector('#p-453');
+	setTimeout(function() {
+		p.textContent = 'Прошло 10 секунд!';
+	}, 10000);
+}
+</script>
+
+<script> // 454 (1)
+'use strict';
+{
+	let i = 0;
+	function timer() {
+		setTimeout(function() {
+			console.log('454.1:', i);
+			i++;
+			timer();
+		}, i * 1000);
+	}
+	timer();
+}
+</script>
+
+</body>
+</html>

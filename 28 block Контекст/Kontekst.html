@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Контекст</title>
+</head>
+<body>
+
+<input id="elem-435" value="text 435">
+<script> // 435 (1)
+// Ответ:
+// Внутри parent() this указывает на #elem, поэтому console.log(this.value) выведет 'text 435'.
+// Внутри child() при строгом режиме ('use strict') this равно undefined, поэтому this.value вызовет TypeError.
+'use strict';
+{
+	let elem = document.querySelector('#elem-435');
+	elem.addEventListener('blur', parent);
+
+	function parent() {
+		console.log('435.1 parent:', this.value); // 'text 435'
+
+		function child() {
+			// console.log(this.value); // TypeError: Cannot read properties of undefined (reading 'value')
+			console.log('435.1 child this:', this); // undefined
+		}
+		child();
+	}
+}
+</script>
+
+<hr>
+
+<input id="elem-437" value="3">
+<script> // 437 (1) - решение через переменную self
+// Объяснение ошибки: внутренняя функция square() вызывается как обычная функция, а не как обработчик события.
+// В строгом режиме ('use strict') контекст this внутри неё равен undefined, поэтому обращение this.value вызывает ошибку.
+'use strict';
+{
+	let elem = document.querySelector('#elem-437');
+	elem.addEventListener('blur', func);
+
+	function func() {
+		let self = this;
+		console.log('437.1 square:', square());
+
+		function square() {
+			return self.value * self.value;
+		}
+	}
+}
+</script>
+
+<hr>
+
+<input id="elem-438" value="4">
+<script> // 438 (1) - решение через передачу контекста параметром
+'use strict';
+{
+	let elem = document.querySelector('#elem-438');
+	elem.addEventListener('blur', func);
+
+	function func() {
+		console.log('438.1 square:', square(this));
+
+		function square(param) {
+			return param.value * param.value;
+		}
+	}
+}
+</script>
+
+<hr>
+
+<input id="elem-439" value="5">
+<script> // 439 (1) - решение через стрелочную функцию
+'use strict';
+{
+	let elem = document.querySelector('#elem-439');
+	elem.addEventListener('blur', func);
+
+	function func() {
+		let square = () => this.value * this.value;
+		console.log('439.1 square:', square());
+	}
+}
+</script>
+
+<hr>
+
+<input id="elem1-440" value="text1">
+<input id="elem2-440" value="text2">
+<input id="elem3-440" value="text3">
+<script> // 440 (1)
+'use strict';
+{
+	function func() {
+		console.log('440.1:', this.value);
+	}
+
+	let elem1 = document.querySelector('#elem1-440');
+	let elem2 = document.querySelector('#elem2-440');
+	let elem3 = document.querySelector('#elem3-440');
+
+	func.call(elem1);
+	func.call(elem2);
+	func.call(elem3);
+}
+</script>
+
+<hr>
+
+<input id="elem-441" value="hello">
+<script> // 441 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-441');
+
+	function func(surname, name) {
+		console.log('441.1:', this.value + ', ' + name + ' ' + surname);
+	}
+
+	func.call(elem, 'Smit', 'John'); // 'hello, John Smit'
+}
+</script>
+
+<hr>
+
+<input id="elem-442" value="hello">
+<script> // 442 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-442');
+
+	function func(surname, name) {
+		console.log('442.1:', this.value + ', ' + surname + ' ' + name);
+	}
+
+	func.apply(elem, ['John', 'Smit']); // 'hello, John Smit'
+}
+</script>
+
+<hr>
+
+<input id="elem-443" value="hello">
+<script> // 443 (1)
+'use strict';
+{
+	let elem = document.getElementById('elem-443');
+
+	function func(name, surname) {
+		console.log('443.1:', this.value + ', ' + name + ' ' + surname);
+	}
+
+	func = func.bind(elem);
+
+	func('John', 'Smit'); // 'hello, John Smit'
+	func('Eric', 'Luis'); // 'hello, Eric Luis'
+}
+</script>
+
+</body>
+</html>

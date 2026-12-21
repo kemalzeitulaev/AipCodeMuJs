@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Поиск</title>
+</head>
+<body>
+
+<ul id="elem-385-1">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-385-1');
+	elem.firstElementChild.style.color = 'red';
+}
+</script>
+
+<hr>
+
+<ul id="elem-385-2">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem-385-2');
+	elem.lastElementChild.style.color = 'red';
+}
+</script>
+
+<hr>
+
+<ul id="elem-385-3">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 385 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem-385-3');
+	for (let child of elem.children) {
+		child.textContent += '!';
+	}
+}
+</script>
+
+<hr>
+
+<div>
+	<ul>
+		<li>text</li>
+		<li>text</li>
+		<li id="elem-386">text</li>
+		<li>text</li>
+		<li>text</li>
+	</ul>
+</div>
+<script> // 386 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-386');
+	elem.parentElement.style.border = '1px solid red';
+}
+</script>
+
+<hr>
+
+<header>
+	<div>
+		<p>
+			<span id="elem-387-1">span 387.1</span>
+		</p>
+	</div>
+</header>
+<script> // 387 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-387-1');
+	let parentDiv = elem.closest('div');
+	console.log('387.1:', parentDiv);
+}
+</script>
+
+<hr>
+
+<header>
+	<div class="www">
+		<p class="www">
+			<span id="elem-387-2">span 387.2</span>
+		</p>
+	</div>
+</header>
+<script> // 387 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem-387-2');
+	let parentWww = elem.closest('.www');
+	console.log('387.2:', parentWww);
+}
+</script>
+
+<hr>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem-388-1">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-388-1');
+	elem.previousElementSibling.textContent += '!';
+}
+</script>
+
+<hr>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem-388-2">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem-388-2');
+	elem.nextElementSibling.textContent += '!';
+}
+</script>
+
+<hr>
+
+<ul>
+	<li>text</li>
+	<li>text</li>
+	<li id="elem-388-3">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 388 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem-388-3');
+	elem.nextElementSibling.nextElementSibling.textContent += '!';
+}
+</script>
+
+<hr>
+
+<ul>
+	<li>text1</li>
+	<li>text2</li>
+	<li id="elem-388-4">text3</li>
+	<li>text4</li>
+	<li>text5</li>
+</ul>
+<script> // 388 (4)
+'use strict';
+{
+	let elem = document.querySelector('#elem-388-4');
+	let prev = elem.previousElementSibling;
+	let next = elem.nextElementSibling;
+	let tmp = prev.textContent;
+	prev.textContent = next.textContent;
+	next.textContent = tmp;
+}
+</script>
+
+<hr>
+
+<div id="elem-389"></div>
+<script> // 389 (1)
+'use strict';
+{
+	let elem = document.getElementById('elem-389');
+	elem.textContent = 'Текст, установленный через getElementById';
+}
+</script>
+
+<hr>
+
+<ul id="list-390">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 390 (1)
+'use strict';
+{
+	let list = document.getElementById('list-390');
+	let items = list.getElementsByTagName('li');
+	for (let item of items) {
+		item.style.color = 'red';
+	}
+}
+</script>
+
+<hr>
+
+<div id="box-391">
+	<p class="www-391">elem 1</p>
+	<p class="www-391">elem 2</p>
+	<p class="www-391">elem 3</p>
+</div>
+<script> // 391 (1)
+'use strict';
+{
+	let elems = document.getElementsByClassName('www-391');
+	for (let elem of elems) {
+		elem.style.color = 'red';
+	}
+}
+</script>
+
+<hr>
+
+<div id="parent-392">
+	<p class="www">text</p>
+	<p class="www">text</p>
+	<p class="www">text</p>
+	<p class="ggg">text</p>
+	<p class="ggg">text</p>
+	<p class="ggg">text</p>
+</div>
+<script> // 392 (1)
+'use strict';
+{
+	let parent = document.querySelector('#parent-392');
+	let elems1 = parent.querySelectorAll('.www');
+	let elems2 = parent.querySelectorAll('.ggg');
+	console.log('392.1 www:', elems1);
+	console.log('392.1 ggg:', elems2);
+}
+</script>
+
+</body>
+</html>

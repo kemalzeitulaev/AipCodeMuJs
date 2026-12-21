@@ -1,0 +1,360 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Объект Event</title>
+	<style>
+		#list-419 {
+			padding: 30px;
+			border: 1px solid red;
+		}
+		#list-419 li {
+			list-style-type: none;
+			margin-bottom: 20px;
+			border: 1px dashed black;
+		}
+		#box-424, #box-424 ul, #box-424 li {
+			padding: 20px;
+		}
+		#box-424 {
+			border: 1px solid red;
+		}
+		#box-424 ul {
+			border: 1px solid orange;
+		}
+		#box-424 li {
+			border: 1px solid green;
+		}
+		#block-428 {
+			display: none;
+			padding: 10px;
+			border: 1px solid black;
+		}
+		#block-428.active {
+			display: block;
+		}
+	</style>
+</head>
+<body>
+
+<button id="btn-416">416: Показать event в консоли</button>
+<script> // 416 (1)
+'use strict';
+{
+	let btn = document.querySelector('#btn-416');
+	btn.addEventListener('click', function(event) {
+		console.log('416.1 event:', event);
+	});
+}
+</script>
+
+<hr>
+
+<div id="coords-417">0 : 0</div>
+<script> // 417 (1)
+'use strict';
+{
+	let elem = document.querySelector('#coords-417');
+	document.addEventListener('mousemove', function(event) {
+		elem.textContent = event.pageX + ' : ' + event.pageY;
+	});
+}
+</script>
+
+<hr>
+
+<button id="btn-418">418: click / dblclick</button>
+<script> // 418 (1)
+'use strict';
+{
+	let elem = document.querySelector('#btn-418');
+	elem.addEventListener('click', func);
+	elem.addEventListener('dblclick', func);
+
+	function func(event) {
+		if (event.type === 'click') {
+			elem.style.color = 'green';
+		} else if (event.type === 'dblclick') {
+			elem.style.color = 'red';
+		}
+	}
+}
+</script>
+
+<hr>
+
+<ul id="list-419">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 419 (1)
+'use strict';
+{
+	let ul = document.querySelector('#list-419');
+	ul.addEventListener('click', function(event) {
+		if (event.target.tagName === 'LI') {
+			event.target.textContent += '!';
+		} else if (event.target.tagName === 'UL') {
+			console.log('419.1: клик по UL');
+		}
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-420-1" placeholder="420.1-420.4: нажимайте клавиши">
+<p id="p-420-1"></p>
+<script> // 420 (1, 2, 3, 4)
+// 420 (3): код клавиши Enter — 'Enter' (keyCode: 13)
+// 420 (4): код клавиши Backspace — 'Backspace' (keyCode: 8)
+'use strict';
+{
+	let inp = document.querySelector('#inp-420-1');
+	let p = document.querySelector('#p-420-1');
+	inp.addEventListener('keydown', function(event) {
+		p.textContent = 'key: ' + event.key + ', code: ' + event.code;
+	});
+}
+</script>
+
+<hr>
+
+<input id="inp-420-5" placeholder="420.5: введите текст и нажмите Enter">
+<p id="p-420-5"></p>
+<script> // 420 (5)
+'use strict';
+{
+	let inp = document.querySelector('#inp-420-5');
+	let p = document.querySelector('#p-420-5');
+	inp.addEventListener('keydown', function(event) {
+		if (event.code === 'Enter') {
+			p.textContent = this.value;
+			this.value = '';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<div id="elem-421-1">421.1: клик с зажатым Alt</div>
+<script> // 421 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-421-1');
+	elem.addEventListener('click', function(event) {
+		if (event.altKey) {
+			this.style.color = 'red';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<ul id="list-421-2">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 421 (2)
+'use strict';
+{
+	let items = document.querySelectorAll('#list-421-2 li');
+	for (let item of items) {
+		item.addEventListener('click', function(event) {
+			if (event.ctrlKey) {
+				this.textContent += '1';
+			}
+			if (event.shiftKey) {
+				this.textContent += '2';
+			}
+		});
+	}
+}
+</script>
+
+<hr>
+
+<div id="links-422-1">
+	<a href="https://code.mu">code.mu</a><br>
+	<a href="https://example.com">example.com</a>
+</div>
+<script> // 422 (1)
+'use strict';
+{
+	let links = document.querySelectorAll('#links-422-1 a');
+	for (let link of links) {
+		link.addEventListener('click', function(event) {
+			event.preventDefault();
+			this.textContent += ' (' + this.href + ')';
+		});
+	}
+}
+</script>
+
+<hr>
+
+<input id="inp-422-2-a" value="3">
+<input id="inp-422-2-b" value="4">
+<a href="https://example.com" id="link-422-2">Посчитать сумму</a>
+<p id="p-422-2"></p>
+<script> // 422 (2)
+'use strict';
+{
+	let a = document.querySelector('#inp-422-2-a');
+	let b = document.querySelector('#inp-422-2-b');
+	let link = document.querySelector('#link-422-2');
+	let p = document.querySelector('#p-422-2');
+	link.addEventListener('click', function(event) {
+		event.preventDefault();
+		p.textContent = String(Number(a.value) + Number(b.value));
+	});
+}
+</script>
+
+<hr>
+
+<div id="outer-423" style="padding:10px;border:1px solid green;">
+	outer (423.1 всплытие)
+	<div id="inner-423" style="padding:10px;border:1px solid blue;">
+		inner
+		<input id="inp-423" placeholder="423.2 focus не всплывает">
+	</div>
+</div>
+<script> // 423 (1, 2)
+// 423 (2): события focus и blur (а также mouseenter / mouseleave) не всплывают.
+'use strict';
+{
+	let outer = document.querySelector('#outer-423');
+	let inner = document.querySelector('#inner-423');
+	let inp = document.querySelector('#inp-423');
+
+	outer.addEventListener('click', function() {
+		console.log('423.1 click на outer');
+	});
+	inner.addEventListener('click', function() {
+		console.log('423.1 click на inner');
+	});
+
+	outer.addEventListener('focus', function() {
+		console.log('423.2 focus на outer (не сработает при фокусе на inp)');
+	});
+	inp.addEventListener('focus', function() {
+		console.log('423.2 focus на inp (не всплывает)');
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-424">
+	<ul>
+		<li>1</li>
+		<li>2</li>
+		<li>3</li>
+	</ul>
+</div>
+<script> // 424 (1, 2)
+'use strict';
+{
+	let div = document.querySelector('#box-424');
+	div.addEventListener('click', function(event) {
+		console.log('424.1 целевой тег:', event.target.tagName);
+		if (event.target.matches('li')) {
+			event.target.textContent += '!';
+		} else if (event.target.matches('ul')) {
+			console.log('424.2: клик по ul');
+		}
+	});
+}
+</script>
+
+<hr>
+
+<div id="parent-428">
+	<button id="btn-428">428: Показать блок</button>
+	<div id="block-428">Скрываемый блок (клик по parent скроет его)</div>
+</div>
+<script> // 428 (1)
+'use strict';
+{
+	let parent = document.querySelector('#parent-428');
+	let btn = document.querySelector('#btn-428');
+	let block = document.querySelector('#block-428');
+
+	btn.addEventListener('click', function(event) {
+		block.classList.add('active');
+		event.stopPropagation();
+	});
+	parent.addEventListener('click', function() {
+		block.classList.remove('active');
+	});
+}
+</script>
+
+<hr>
+
+<ul id="list-431">
+	<li>item 1</li>
+	<li>item 2</li>
+	<li>item 3</li>
+</ul>
+<button id="btn-431">431: Добавить li</button>
+<script> // 431 (1)
+'use strict';
+{
+	let list = document.querySelector('#list-431');
+	let btn = document.querySelector('#btn-431');
+
+	list.addEventListener('click', function(event) {
+		if (event.target.tagName === 'LI') {
+			event.target.textContent += '!';
+		}
+	});
+
+	btn.addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = 'new item';
+		list.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<ul id="list-432">
+	<li>item <i>italic</i> item</li>
+	<li>item <i>italic</i> item</li>
+	<li>item <i>italic</i> item</li>
+</ul>
+<button id="btn-432">432: Добавить li</button>
+<script> // 432 (1)
+'use strict';
+{
+	let list = document.querySelector('#list-432');
+	let btn = document.querySelector('#btn-432');
+
+	list.addEventListener('click', function(event) {
+		let li = event.target.closest('li');
+		if (li) {
+			li.innerHTML += '!';
+		}
+	});
+
+	btn.addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.innerHTML = 'new <i>italic</i> item';
+		list.appendChild(li);
+	});
+}
+</script>
+
+</body>
+</html>

@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Практика</title>
+	<style>
+		table {
+			border-collapse: collapse;
+			margin: 10px 0;
+		}
+		td {
+			width: 50px;
+			height: 30px;
+			border: 1px solid black;
+			text-align: center;
+		}
+		.strike {
+			text-decoration: line-through;
+		}
+		.green {
+			background-color: lightgreen;
+		}
+		.red {
+			background-color: salmon;
+		}
+		.hidden {
+			display: none;
+		}
+		.color1 {
+			background-color: #f8b4b4;
+		}
+		.color2 {
+			background-color: #b4f8c8;
+		}
+	</style>
+</head>
+<body>
+
+<div id="parent-466"></div>
+<script> // 466 (1)
+'use strict';
+{
+	let arr = [1, 2, 3, 4, 5];
+	let parent = document.querySelector('#parent-466');
+	for (let elem of arr) {
+		let p = document.createElement('p');
+		p.textContent = String(elem);
+		p.addEventListener('click', function() {
+			this.textContent = String(Number(this.textContent) + 1);
+		});
+		parent.appendChild(p);
+	}
+}
+</script>
+
+<hr>
+
+<ul id="elem-467"></ul>
+<script> // 467 (1, 2, 3, 4)
+'use strict';
+{
+	let arr = ['a', 'b', 'c', 'd'];
+	let ul = document.querySelector('#elem-467');
+	for (let item of arr) {
+		let li = document.createElement('li');
+		li.textContent = item;
+		li.addEventListener('click', function func() {
+			console.log('467:', this.textContent);
+			this.textContent += '!';
+			this.removeEventListener('click', func);
+		});
+		ul.appendChild(li);
+	}
+}
+</script>
+
+<hr>
+
+<table id="table-468-1"></table>
+<table id="table-468-2"></table>
+<input id="rows-468" placeholder="Ряды" value="3">
+<input id="cols-468" placeholder="Колонки" value="4">
+<button id="btn-468">468.4: Создать таблицу</button>
+<table id="table-468-4"></table>
+<script> // 468 (1, 2, 3, 4)
+'use strict';
+{
+	// 468.1 (5x5)
+	let t1 = document.querySelector('#table-468-1');
+	for (let i = 0; i < 5; i++) {
+		let tr = document.createElement('tr');
+		for (let j = 0; j < 5; j++) {
+			let td = document.createElement('td');
+			tr.appendChild(td);
+		}
+		t1.appendChild(tr);
+	}
+
+	// 468.2 и 468.3 (10x5 с текстом 'x')
+	let t2 = document.querySelector('#table-468-2');
+	for (let i = 0; i < 10; i++) {
+		let tr = document.createElement('tr');
+		for (let j = 0; j < 5; j++) {
+			let td = document.createElement('td');
+			td.textContent = 'x';
+			tr.appendChild(td);
+		}
+		t2.appendChild(tr);
+	}
+
+	// 468.4 генератор таблиц
+	let rowsInp = document.querySelector('#rows-468');
+	let colsInp = document.querySelector('#cols-468');
+	let btn = document.querySelector('#btn-468');
+	let t4 = document.querySelector('#table-468-4');
+	btn.addEventListener('click', function() {
+		t4.innerHTML = '';
+		let rows = Number(rowsInp.value);
+		let cols = Number(colsInp.value);
+		for (let i = 0; i < rows; i++) {
+			let tr = document.createElement('tr');
+			for (let j = 0; j < cols; j++) {
+				let td = document.createElement('td');
+				td.textContent = 'x';
+				tr.appendChild(td);
+			}
+			t4.appendChild(tr);
+		}
+	});
+}
+</script>
+
+<hr>
+
+<table id="table-469-1"></table>
+<table id="table-469-2"></table>
+<script> // 469 (1, 2)
+'use strict';
+{
+	let t1 = document.querySelector('#table-469-1');
+	let k1 = 1;
+	for (let i = 0; i < 5; i++) {
+		let tr = document.createElement('tr');
+		for (let j = 0; j < 5; j++) {
+			let td = document.createElement('td');
+			td.textContent = String(k1++);
+			tr.appendChild(td);
+		}
+		t1.appendChild(tr);
+	}
+
+	let t2 = document.querySelector('#table-469-2');
+	let k2 = 2;
+	for (let i = 0; i < 5; i++) {
+		let tr = document.createElement('tr');
+		for (let j = 0; j < 5; j++) {
+			let td = document.createElement('td');
+			td.textContent = String(k2);
+			k2 += 2;
+			tr.appendChild(td);
+		}
+		t2.appendChild(tr);
+	}
+}
+</script>
+
+<hr>
+
+<table id="table-470-1"></table>
+<table id="table-470-2"></table>
+<script> // 470 (1, 2)
+'use strict';
+{
+	let arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9], [10, 11, 12]];
+
+	let t1 = document.querySelector('#table-470-1');
+	for (let subArr of arr) {
+		let tr = document.createElement('tr');
+		for (let elem of subArr) {
+			let td = document.createElement('td');
+			td.textContent = String(elem);
+			tr.appendChild(td);
+		}
+		t1.appendChild(tr);
+	}
+
+	let t2 = document.querySelector('#table-470-2');
+	for (let subArr of arr) {
+		let tr = document.createElement('tr');
+		for (let elem of subArr) {
+			let td = document.createElement('td');
+			td.textContent = String(elem * elem);
+			tr.appendChild(td);
+		}
+		t2.appendChild(tr);
+	}
+}
+</script>
+
+<hr>
+
+<table id="table-471"></table>
+<script> // 471 (1, 2, 3)
+'use strict';
+{
+	let employees = [
+		{name: 'employee1', age: 30, salary: 400},
+		{name: 'employee2', age: 31, salary: 500},
+		{name: 'employee3', age: 32, salary: 600},
+	];
+	let table = document.querySelector('#table-471');
+	for (let emp of employees) {
+		let tr = document.createElement('tr');
+
+		let tdName = document.createElement('td');
+		tdName.textContent = emp.name;
+		tr.appendChild(tdName);
+
+		let tdAge = document.createElement('td');
+		tdAge.textContent = String(emp.age);
+		tdAge.addEventListener('click', function() {
+			this.textContent = String(Number(this.textContent) + 1);
+		});
+		tr.appendChild(tdAge);
+
+		let tdSalary = document.createElement('td');
+		tdSalary.textContent = String(emp.salary);
+		tdSalary.addEventListener('click', function() {
+			this.textContent = String(Math.round(Number(this.textContent) * 1.1));
+		});
+		tr.appendChild(tdSalary);
+
+		table.appendChild(tr);
+	}
+}
+</script>
+
+<hr>
+
+<table id="table-472">
+	<tr><td>1</td><td>2</td></tr>
+	<tr><td>3</td><td>4</td></tr>
+</table>
+<button id="btn-472-1">472.1: Добавить ряд</button>
+<button id="btn-472-2">472.2: +1 ряд и +1 колонка</button>
+<script> // 472 (1, 2)
+'use strict';
+{
+	let table = document.querySelector('#table-472');
+	let btn1 = document.querySelector('#btn-472-1');
+	let btn2 = document.querySelector('#btn-472-2');
+
+	btn1.addEventListener('click', function() {
+		let cols = table.rows[0].cells.length;
+		let tr = document.createElement('tr');
+		for (let i = 0; i < cols; i++) {
+			tr.appendChild(document.createElement('td'));
+		}
+		table.appendChild(tr);
+	});
+
+	btn2.addEventListener('click', function() {
+		let cols = table.rows[0].cells.length;
+		let tr = document.createElement('tr');
+		for (let i = 0; i < cols; i++) {
+			tr.appendChild(document.createElement('td'));
+		}
+		table.appendChild(tr);
+
+		for (let row of table.querySelectorAll('tr')) {
+			row.appendChild(document.createElement('td'));
+		}
+	});
+}
+</script>
+
+<hr>
+
+<table id="table-473">
+	<tr><td>1</td><td>2</td></tr>
+	<tr><td>3</td><td>4</td></tr>
+</table>
+<button id="btn-473">473.1: Умножить ячейки на 2</button>
+<script> // 473 (1)
+'use strict';
+{
+	let tds = document.querySelectorAll('#table-473 td');
+	let btn = document.querySelector('#btn-473');
+	btn.addEventListener('click', function() {
+		for (let td of tds) {
+			td.textContent = String(Number(td.textContent) * 2);
+		}
+	});
+}
+</script>
+
+<hr>
+
+<ul id="parent-474">
+	<li>1</li>
+	<li>2</li>
+	<li>3</li>
+</ul>
+<input type="submit" id="button-474" value="474.1: Добавить li">
+<script> // 474 (1)
+'use strict';
+{
+	let parent = document.querySelector('#parent-474');
+	let btn = document.querySelector('#button-474');
+
+	function removeSelf() {
+		this.remove();
+	}
+
+	for (let li of parent.querySelectorAll('li')) {
+		li.addEventListener('click', removeSelf);
+	}
+
+	btn.addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = String(parent.children.length + 1);
+		li.addEventListener('click', removeSelf);
+		parent.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<div id="parent-475">
+	<p id="elem-475">475.1: Текст для удаления</p>
+	<a href="#" id="remove-475">удалить</a>
+</div>
+<script> // 475 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-475');
+	let remove = document.querySelector('#remove-475');
+	remove.addEventListener('click', function(event) {
+		event.preventDefault();
+		elem.remove();
+	});
+}
+</script>
+
+<hr>
+
+<ul id="ul-476">
+	<li>item 1</li>
+	<li>item 2</li>
+	<li>item 3</li>
+</ul>
+<table id="table-476">
+	<tr><td>1</td><td>2</td></tr>
+	<tr><td>3</td><td>4</td></tr>
+</table>
+<script> // 476 (1, 2)
+'use strict';
+{
+	for (let li of document.querySelectorAll('#ul-476 li')) {
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = ' [удалить]';
+		a.addEventListener('click', function(event) {
+			event.preventDefault();
+			li.remove();
+		});
+		li.appendChild(a);
+	}
+
+	for (let tr of document.querySelectorAll('#table-476 tr')) {
+		let td = document.createElement('td');
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = 'удалить';
+		a.addEventListener('click', function(event) {
+			event.preventDefault();
+			tr.remove();
+		});
+		td.appendChild(a);
+		tr.appendChild(td);
+	}
+}
+</script>
+
+<hr>
+
+<div id="parent-477-1">
+	<p id="elem-477-1">477.1 text</p>
+	<input id="input-477-1">
+</div>
+<div id="parent-477-2">
+	<p id="elem-477-2">477.2 кликни чтобы редактировать</p>
+</div>
+<script> // 477 (1, 2)
+'use strict';
+{
+	let elem1 = document.querySelector('#elem-477-1');
+	let input1 = document.querySelector('#input-477-1');
+	input1.value = elem1.textContent;
+	input1.addEventListener('input', function() {
+		elem1.textContent = this.value;
+	});
+
+	let elem2 = document.querySelector('#elem-477-2');
+	elem2.addEventListener('click', function func() {
+		let input = document.createElement('input');
+		input.value = elem2.textContent;
+		elem2.parentElement.appendChild(input);
+		input.addEventListener('blur', function() {
+			elem2.textContent = this.value;
+			this.remove();
+			elem2.addEventListener('click', func);
+		});
+		elem2.removeEventListener('click', func);
+	});
+}
+</script>
+
+<hr>
+
+<div id="parent-478">
+	<p id="elem-478">478.1 кликни (прячем текст при редактировании)</p>
+</div>
+<script> // 478 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-478');
+	elem.addEventListener('click', function func() {
+		let input = document.createElement('input');
+		input.value = elem.textContent;
+		elem.textContent = '';
+		elem.appendChild(input);
+		input.focus();
+
+		input.addEventListener('blur', function() {
+			elem.textContent = this.value;
+			elem.addEventListener('click', func);
+		});
+		elem.removeEventListener('click', func);
+	});
+}
+</script>
+
+<hr>
+
+<ul id="ul-479">
+	<li>479.1 item 1</li>
+	<li>479.1 item 2</li>
+	<li>479.1 item 3</li>
+</ul>
+<table id="table-479">
+	<tr><td>a</td><td>b</td></tr>
+	<tr><td>c</td><td>d</td></tr>
+</table>
+<script> // 479 (1, 2)
+'use strict';
+{
+	function makeEditable(elems) {
+		for (let elem of elems) {
+			elem.addEventListener('click', function func() {
+				let input = document.createElement('input');
+				input.value = elem.textContent;
+				elem.textContent = '';
+				elem.appendChild(input);
+				input.focus();
+
+				input.addEventListener('blur', function() {
+					elem.textContent = this.value;
+					elem.addEventListener('click', func);
+				});
+				elem.removeEventListener('click', func);
+			});
+		}
+	}
+
+	makeEditable(document.querySelectorAll('#ul-479 li'));
+	makeEditable(document.querySelectorAll('#table-479 td'));
+}
+</script>
+
+<hr>
+
+<div id="parent-480-1">
+	<p><span>480.1 text1</span></p>
+	<p><span>480.1 text2</span></p>
+	<p><span>480.1 text3</span></p>
+</div>
+<div id="parent-480-2">
+	<p>480.2 text1</p>
+	<p>480.2 text2</p>
+	<p>480.2 text3</p>
+</div>
+<script> // 480 (1, 2)
+'use strict';
+{
+	function addSpanEdit(span) {
+		span.addEventListener('click', function func() {
+			let input = document.createElement('input');
+			input.value = span.textContent;
+			span.textContent = '';
+			span.appendChild(input);
+			input.focus();
+			input.addEventListener('blur', function() {
+				span.textContent = this.value;
+				span.addEventListener('click', func);
+			});
+			span.removeEventListener('click', func);
+		});
+	}
+
+	for (let p of document.querySelectorAll('#parent-480-1 p')) {
+		addSpanEdit(p.querySelector('span'));
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = ' [удалить]';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			p.remove();
+		});
+		p.appendChild(a);
+	}
+
+	for (let p of document.querySelectorAll('#parent-480-2 p')) {
+		let span = document.createElement('span');
+		span.textContent = p.textContent;
+		p.textContent = '';
+		p.appendChild(span);
+		addSpanEdit(span);
+
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = ' [удалить]';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			p.remove();
+		});
+		p.appendChild(a);
+	}
+}
+</script>
+
+<hr>
+
+<div id="box-481-1">
+	<p>481 text1</p>
+	<p>481 text2</p>
+	<p>481 text3</p>
+</div>
+<table id="table-481">
+	<tr><td>1</td><td>2</td></tr>
+	<tr><td>3</td><td>4</td></tr>
+</table>
+<script> // 481 (1, 2, 3, 4)
+'use strict';
+{
+	for (let p of document.querySelectorAll('#box-481-1 p')) {
+		let span = document.createElement('span');
+		span.textContent = p.textContent;
+		p.textContent = '';
+		p.appendChild(span);
+
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = ' [перечеркнуть]';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			span.classList.add('strike');
+			this.remove();
+		});
+		p.appendChild(a);
+	}
+
+	for (let tr of document.querySelectorAll('#table-481 tr')) {
+		let td = document.createElement('td');
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = 'зеленый';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			tr.classList.toggle('green');
+		});
+		td.appendChild(a);
+		tr.appendChild(td);
+	}
+}
+</script>
+
+<hr>
+
+<p id="elem-482">482.1 Скрываемый абзац</p>
+<button id="btn-482">Показать/Скрыть</button>
+<script> // 482 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-482');
+	let btn = document.querySelector('#btn-482');
+	btn.addEventListener('click', function() {
+		elem.classList.toggle('hidden');
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-483">
+	<p id="elem1-483">483 абзац 1</p><button data-elem="elem1-483">toggle 1</button>
+	<p id="elem2-483">483 абзац 2</p><button data-elem="elem2-483">toggle 2</button>
+	<p id="elem3-483">483 абзац 3</p><button data-elem="elem3-483">toggle 3</button>
+</div>
+<script> // 483 (1, 2, 3)
+'use strict';
+{
+	let buttons = document.querySelectorAll('#box-483 button');
+	for (let button of buttons) {
+		button.addEventListener('click', function() {
+			let elem = document.querySelector('#' + this.dataset.elem);
+			elem.classList.toggle('hidden');
+		});
+	}
+}
+</script>
+
+<hr>
+
+<ul id="ul-484">
+	<li>484 item 1</li>
+	<li>484 item 2</li>
+	<li>484 item 3</li>
+</ul>
+<script> // 484 (1, 2)
+'use strict';
+{
+	let items = document.querySelectorAll('#ul-484 li');
+	for (let li of items) {
+		li.addEventListener('click', function() {
+			this.classList.toggle('red');
+		});
+	}
+}
+</script>
+
+<hr>
+
+<table id="table-485">
+	<tr><td>1</td><td>2</td></tr>
+	<tr><td>3</td><td>4</td></tr>
+</table>
+<script> // 485 (1, 2)
+// 485 (2): При каждом клике на ячейку из массива colors по индексу i берется класс, затем i увеличивается и сбрасывается в 0 при достижении конца массива.
+'use strict';
+{
+	let tds = document.querySelectorAll('#table-485 td');
+	let colors = ['color1', 'color2'];
+	let i = 0;
+	for (let td of tds) {
+		td.addEventListener('click', function() {
+			this.classList.remove(...colors);
+			this.classList.add(colors[i]);
+			i++;
+			if (i === colors.length) {
+				i = 0;
+			}
+		});
+	}
+}
+</script>
+
+<hr>
+
+<div id="block-486-list">
+	<ul id="ul-486"></ul>
+	<input id="inp-486-add" placeholder="486.3: новый пункт (Enter)">
+</div>
+<script> // 486 (1, 2, 3, 4, 5)
+'use strict';
+{
+	let arr = ['пункт 1', 'пункт 2', 'пункт 3'];
+	let ul = document.querySelector('#ul-486');
+	let inpAdd = document.querySelector('#inp-486-add');
+
+	function createLi(text) {
+		let li = document.createElement('li');
+		let span = document.createElement('span');
+		span.textContent = text;
+		span.addEventListener('click', function func() {
+			let inp = document.createElement('input');
+			inp.value = span.textContent;
+			span.textContent = '';
+			span.appendChild(inp);
+			inp.focus();
+			inp.addEventListener('blur', function() {
+				span.textContent = this.value;
+				span.addEventListener('click', func);
+			});
+			span.removeEventListener('click', func);
+		});
+		li.appendChild(span);
+
+		let del = document.createElement('a');
+		del.href = '#';
+		del.textContent = ' [удалить]';
+		del.addEventListener('click', function(e) {
+			e.preventDefault();
+			li.remove();
+		});
+		li.appendChild(del);
+
+		let strike = document.createElement('a');
+		strike.href = '#';
+		strike.textContent = ' [перечеркнуть]';
+		strike.addEventListener('click', function(e) {
+			e.preventDefault();
+			span.classList.toggle('strike');
+		});
+		li.appendChild(strike);
+
+		return li;
+	}
+
+	for (let item of arr) {
+		ul.appendChild(createLi(item));
+	}
+
+	inpAdd.addEventListener('keydown', function(e) {
+		if (e.code === 'Enter' && this.value.trim() !== '') {
+			ul.appendChild(createLi(this.value));
+			this.value = '';
+		}
+	});
+}
+</script>
+
+<hr>
+
+<div id="block-486-table">
+	<table id="table-486"></table>
+	<input id="emp-name-486" placeholder="Имя">
+	<input id="emp-age-486" placeholder="Возраст">
+	<input id="emp-salary-486" placeholder="Зарплата">
+	<button id="emp-add-486">486.9: Добавить работника</button>
+</div>
+<script> // 486 (6, 7, 8, 9)
+'use strict';
+{
+	let employees = [
+		{name: 'employee1', age: 30, salary: 400},
+		{name: 'employee2', age: 31, salary: 500},
+		{name: 'employee3', age: 32, salary: 600},
+	];
+	let table = document.querySelector('#table-486');
+
+	function makeCellEditable(td) {
+		td.addEventListener('click', function func() {
+			let inp = document.createElement('input');
+			inp.value = td.textContent;
+			td.textContent = '';
+			td.appendChild(inp);
+			inp.focus();
+			inp.addEventListener('blur', function() {
+				td.textContent = this.value;
+				td.addEventListener('click', func);
+			});
+			td.removeEventListener('click', func);
+		});
+	}
+
+	function addRow(emp) {
+		let tr = document.createElement('tr');
+		for (let key of ['name', 'age', 'salary']) {
+			let td = document.createElement('td');
+			td.textContent = String(emp[key]);
+			makeCellEditable(td);
+			tr.appendChild(td);
+		}
+		let tdDel = document.createElement('td');
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = 'удалить';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			tr.remove();
+		});
+		tdDel.appendChild(a);
+		tr.appendChild(tdDel);
+		table.appendChild(tr);
+	}
+
+	for (let emp of employees) {
+		addRow(emp);
+	}
+
+	document.querySelector('#emp-add-486').addEventListener('click', function() {
+		let nameInp = document.querySelector('#emp-name-486');
+		let ageInp = document.querySelector('#emp-age-486');
+		let salInp = document.querySelector('#emp-salary-486');
+		addRow({name: nameInp.value, age: ageInp.value, salary: salInp.value});
+		nameInp.value = '';
+		ageInp.value = '';
+		salInp.value = '';
+	});
+}
+</script>
+
+<hr>
+
+<div id="block-486-ul-emp">
+	<ul id="ul-emp-486"></ul>
+	<input id="ul-emp-name-486" placeholder="Имя">
+	<input id="ul-emp-age-486" placeholder="Возраст">
+	<input id="ul-emp-salary-486" placeholder="Зарплата">
+	<button id="ul-emp-add-486">486.13: Добавить в список</button>
+</div>
+<script> // 486 (10, 11, 12, 13)
+'use strict';
+{
+	let employees = [
+		{name: 'employee1', age: 30, salary: 400},
+		{name: 'employee2', age: 31, salary: 500},
+		{name: 'employee3', age: 32, salary: 600},
+	];
+	let ul = document.querySelector('#ul-emp-486');
+
+	function makeSpanEditable(span) {
+		span.addEventListener('click', function func() {
+			let inp = document.createElement('input');
+			inp.value = span.textContent;
+			span.textContent = '';
+			span.appendChild(inp);
+			inp.focus();
+			inp.addEventListener('blur', function() {
+				span.textContent = this.value;
+				span.addEventListener('click', func);
+			});
+			span.removeEventListener('click', func);
+		});
+	}
+
+	function addEmpLi(emp) {
+		let li = document.createElement('li');
+		for (let key of ['name', 'age', 'salary']) {
+			let span = document.createElement('span');
+			span.textContent = String(emp[key]);
+			makeSpanEditable(span);
+			li.appendChild(span);
+			li.append(' ');
+		}
+		let a = document.createElement('a');
+		a.href = '#';
+		a.textContent = '[удалить]';
+		a.addEventListener('click', function(e) {
+			e.preventDefault();
+			li.remove();
+		});
+		li.appendChild(a);
+		ul.appendChild(li);
+	}
+
+	for (let emp of employees) {
+		addEmpLi(emp);
+	}
+
+	document.querySelector('#ul-emp-add-486').addEventListener('click', function() {
+		let n = document.querySelector('#ul-emp-name-486');
+		let a = document.querySelector('#ul-emp-age-486');
+		let s = document.querySelector('#ul-emp-salary-486');
+		addEmpLi({name: n.value, age: a.value, salary: s.value});
+		n.value = '';
+		a.value = '';
+		s.value = '';
+	});
+}
+</script>
+
+</body>
+</html>

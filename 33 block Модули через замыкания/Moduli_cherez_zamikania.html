@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Модули через замыкания</title>
+</head>
+<body>
+
+<div id="box-499">
+	<input id="inp1-499" value="10">
+	<input id="inp2-499" value="20">
+	<input id="inp3-499" value="30">
+	<button id="btn-499">499.1: Посчитать сумму</button>
+</div>
+<script> // 499 (1)
+'use strict';
+;(function(selector1, selector2, selector3, btnSelector) {
+	let inp1 = document.querySelector(selector1);
+	let inp2 = document.querySelector(selector2);
+	let inp3 = document.querySelector(selector3);
+	let btn = document.querySelector(btnSelector);
+
+	btn.addEventListener('click', function() {
+		let sum = Number(inp1.value) + Number(inp2.value) + Number(inp3.value);
+		console.log('499.1 сумма:', sum);
+	});
+})('#inp1-499', '#inp2-499', '#inp3-499', '#btn-499');
+</script>
+
+<hr>
+
+<script> // 503 (1)
+'use strict';
+;(function() {
+	let str1 = 'переменная модуля 1';
+	let str2 = 'переменная модуля 2';
+	let str3 = 'переменная модуля 3';
+
+	function func1() {
+		console.log('503.1: функция модуля 1');
+	}
+	function func2() {
+		console.log('503.1: функция модуля 2');
+	}
+	function func3() {
+		console.log('503.1: функция модуля 3');
+	}
+
+	window.str1_503 = str1;
+	window.func1_503 = func1;
+	window.func2_503 = func2;
+})();
+
+console.log('503.1:', window.str1_503);
+window.func1_503();
+window.func2_503();
+</script>
+
+<script> // 504 (1)
+'use strict';
+;(function() {
+	let str1 = 'module variable 1';
+	let str2 = 'module variable 2';
+	let str3 = 'module variable 3';
+
+	function func1() {
+		console.log('504.1: module function 1');
+	}
+	function func2() {
+		console.log('504.1: module function 2');
+	}
+	function func3() {
+		console.log('504.1: module function 3');
+	}
+	function func4() {
+		console.log('504.1: module function 4');
+	}
+	function func5() {
+		console.log('504.1: module function 5');
+	}
+
+	window.module504 = {str1, str2, func1, func2, func3, func4, func5};
+})();
+
+console.log('504.1:', window.module504);
+window.module504.func1();
+</script>
+
+<script> // 505 (1)
+'use strict';
+;(function() {
+	function avg1(arr) {
+		return sum(arr, 1) / arr.length;
+	}
+
+	function avg2(arr) {
+		return sum(arr, 2) / arr.length;
+	}
+
+	function avg3(arr) {
+		return sum(arr, 3) / arr.length;
+	}
+
+	// вспомогательная функция (не экспортируется)
+	function sum(arr, pow) {
+		let res = 0;
+		for (let elem of arr) {
+			res += elem ** pow;
+		}
+		return res;
+	}
+
+	window.mathAvg = {avg1, avg2, avg3};
+})();
+
+console.log('505.1 avg1:', window.mathAvg.avg1([1, 2, 3]));
+console.log('505.1 avg2:', window.mathAvg.avg2([1, 2, 3]));
+console.log('505.1 avg3:', window.mathAvg.avg3([1, 2, 3]));
+</script>
+
+<script> // 505 (2) - мини-библиотека аналог underscore
+'use strict';
+;(function() {
+	function first(arr, n) {
+		if (n === undefined) return arr[0];
+		return arr.slice(0, n);
+	}
+
+	function last(arr, n) {
+		if (n === undefined) return arr[arr.length - 1];
+		return arr.slice(-n);
+	}
+
+	function compact(arr) {
+		return arr.filter(Boolean);
+	}
+
+	function uniq(arr) {
+		return Array.from(new Set(arr));
+	}
+
+	function pluck(arr, key) {
+		return arr.map(item => item[key]);
+	}
+
+	function range(start, stop, step = 1) {
+		if (stop === undefined) {
+			stop = start;
+			start = 0;
+		}
+		let res = [];
+		for (let i = start; i < stop; i += step) {
+			res.push(i);
+		}
+		return res;
+	}
+
+	function chunk(arr, size) {
+		let res = [];
+		for (let i = 0; i < arr.length; i += size) {
+			res.push(arr.slice(i, i + size));
+		}
+		return res;
+	}
+
+	function shuffle(arr) {
+		let copy = arr.slice();
+		for (let i = copy.length - 1; i > 0; i--) {
+			let j = Math.floor(Math.random() * (i + 1));
+			let tmp = copy[i];
+			copy[i] = copy[j];
+			copy[j] = tmp;
+		}
+		return copy;
+	}
+
+	window._my = {first, last, compact, uniq, pluck, range, chunk, shuffle};
+})();
+
+console.log('505.2 first:', window._my.first([10, 20, 30]));
+console.log('505.2 last:', window._my.last([10, 20, 30], 2));
+console.log('505.2 compact:', window._my.compact([0, 1, false, 2, '', 3, null]));
+console.log('505.2 uniq:', window._my.uniq([1, 2, 1, 3, 2]));
+console.log('505.2 pluck:', window._my.pluck([{name: 'a'}, {name: 'b'}], 'name'));
+console.log('505.2 range:', window._my.range(1, 6));
+console.log('505.2 chunk:', window._my.chunk([1, 2, 3, 4, 5], 2));
+console.log('505.2 shuffle:', window._my.shuffle([1, 2, 3, 4, 5]));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,290 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Манипулирование элементами</title>
+</head>
+<body>
+
+<ol id="elem-455-1"></ol>
+<script> // 455 (1)
+'use strict';
+{
+	let ol = document.querySelector('#elem-455-1');
+	let li = document.createElement('li');
+	li.textContent = 'item';
+	ol.appendChild(li);
+}
+</script>
+
+<hr>
+
+<ol id="elem-455-2"></ol>
+<button id="button-455-2">455.2: click me</button>
+<script> // 455 (2)
+'use strict';
+{
+	let ol = document.querySelector('#elem-455-2');
+	let btn = document.querySelector('#button-455-2');
+	btn.addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = 'item';
+		ol.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<ol id="elem-456"></ol>
+<button id="button-456">456.1: Добавить li</button>
+<script> // 456 (1)
+'use strict';
+{
+	let ol = document.querySelector('#elem-456');
+	let btn = document.querySelector('#button-456');
+	btn.addEventListener('click', function() {
+		let li = document.createElement('li');
+		li.textContent = 'item';
+		li.addEventListener('click', function() {
+			this.textContent += '!';
+		});
+		ol.appendChild(li);
+	});
+}
+</script>
+
+<hr>
+
+<ul id="ul-457"></ul>
+<script> // 457 (1)
+'use strict';
+{
+	let ul = document.querySelector('#ul-457');
+	for (let i = 1; i <= 10; i++) {
+		let li = document.createElement('li');
+		li.textContent = String(i);
+		ul.appendChild(li);
+	}
+}
+</script>
+
+<hr>
+
+<div id="div-458"></div>
+<p id="p-458"></p>
+<script> // 458 (1)
+'use strict';
+{
+	let div = document.querySelector('#div-458');
+	let p = document.querySelector('#p-458');
+	for (let i = 1; i <= 5; i++) {
+		let inp = document.createElement('input');
+		inp.placeholder = '458 инпут ' + i;
+		inp.addEventListener('blur', function() {
+			p.textContent = this.value;
+		});
+		div.appendChild(inp);
+	}
+}
+</script>
+
+<hr>
+
+<ul id="ul-459-1">
+	<li>1</li>
+	<li>2</li>
+	<li>3</li>
+</ul>
+<script> // 459 (1)
+'use strict';
+{
+	let items = document.querySelectorAll('#ul-459-1 li');
+	for (let li of items) {
+		li.addEventListener('click', function() {
+			this.remove();
+		});
+	}
+}
+</script>
+
+<hr>
+
+<ul id="parent-459-2">
+	<li>1</li>
+	<li>2</li>
+	<li>3</li>
+</ul>
+<input type="submit" id="button-459-2" value="459.2: Удалить последний">
+<script> // 459 (2)
+'use strict';
+{
+	let parent = document.querySelector('#parent-459-2');
+	let btn = document.querySelector('#button-459-2');
+	btn.addEventListener('click', function() {
+		if (parent.lastElementChild) {
+			parent.lastElementChild.remove();
+		}
+	});
+}
+</script>
+
+<hr>
+
+<ul id="elem-460">
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 460 (1)
+'use strict';
+{
+	let ul = document.querySelector('#elem-460');
+	let startLi = document.createElement('li');
+	startLi.textContent = 'start';
+	ul.prepend(startLi);
+
+	let finishLi = document.createElement('li');
+	finishLi.textContent = 'finish';
+	ul.append(finishLi);
+}
+</script>
+
+<hr>
+
+<ul id="parent-461">
+	<li>text</li>
+	<li>text</li>
+	<li id="elem-461">text</li>
+	<li>text</li>
+	<li>text</li>
+</ul>
+<script> // 461 (1, 2)
+'use strict';
+{
+	let parent = document.querySelector('#parent-461');
+	let elem = document.querySelector('#elem-461');
+	let li = document.createElement('li');
+	li.textContent = 'new';
+	li.addEventListener('click', function() {
+		this.textContent += '!';
+	});
+	parent.insertBefore(li, elem);
+}
+</script>
+
+<hr>
+
+<div id="elem-462-1" style="border: 1px solid red;">
+	<p>text 462.1</p>
+</div>
+<script> // 462 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-462-1');
+	let p = document.createElement('p');
+	p.textContent = '!!!';
+	elem.insertAdjacentElement('beforeBegin', p);
+}
+</script>
+
+<div id="elem-462-2" style="border: 1px solid red;">
+	<p>text 462.2</p>
+</div>
+<script> // 462 (2)
+'use strict';
+{
+	let elem = document.querySelector('#elem-462-2');
+	let p = document.createElement('p');
+	p.textContent = '!!!';
+	elem.insertAdjacentElement('afterEnd', p);
+}
+</script>
+
+<div id="elem-462-3" style="border: 1px solid red;">
+	<p>text 462.3</p>
+</div>
+<script> // 462 (3)
+'use strict';
+{
+	let elem = document.querySelector('#elem-462-3');
+	let p = document.createElement('p');
+	p.textContent = '!!!';
+	elem.insertAdjacentElement('afterBegin', p);
+}
+</script>
+
+<div id="elem-462-4" style="border: 1px solid red;">
+	<p>text 462.4</p>
+</div>
+<script> // 462 (4)
+'use strict';
+{
+	let elem = document.querySelector('#elem-462-4');
+	let p = document.createElement('p');
+	p.textContent = '!!!';
+	elem.insertAdjacentElement('beforeEnd', p);
+}
+</script>
+
+<hr>
+
+<div id="elem-463" style="border: 1px solid red;">
+	<p>text</p>
+	<p>text</p>
+	<p>text</p>
+</div>
+<script> // 463 (1)
+'use strict';
+{
+	let elem = document.querySelector('#elem-463');
+	elem.insertAdjacentHTML('beforeBegin', '<div class="www"><p>text</p><p>text</p><input></div>');
+}
+</script>
+
+<hr>
+
+<div id="box-464">
+	<input id="inp-464" value="464.1">
+	<button id="btn-464">Клонировать инпут</button>
+</div>
+<script> // 464 (1)
+'use strict';
+{
+	let box = document.querySelector('#box-464');
+	let inp = document.querySelector('#inp-464');
+	let btn = document.querySelector('#btn-464');
+	btn.addEventListener('click', function() {
+		let clone = inp.cloneNode(true);
+		clone.removeAttribute('id');
+		box.appendChild(clone);
+	});
+}
+</script>
+
+<hr>
+
+<div id="elem-465-1" class="www"></div>
+<p id="elem-465-2">Абзац 465.2</p>
+<div id="elem1-465-3">
+	<p id="elem2-465-3">Потомок 465.3</p>
+</div>
+<script> // 465 (1, 2, 3)
+'use strict';
+{
+	let elem1 = document.querySelector('#elem-465-1');
+	console.log('465.1 matches .www:', elem1.matches('.www'));
+
+	let elem2 = document.querySelector('#elem-465-2');
+	console.log('465.2 matches p:', elem2.matches('p'));
+
+	let parent = document.querySelector('#elem1-465-3');
+	let child = document.querySelector('#elem2-465-3');
+	console.log('465.3 contains:', parent.contains(child));
+}
+</script>
+
+</body>
+</html>

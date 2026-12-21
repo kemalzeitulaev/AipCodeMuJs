@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+	<meta charset="UTF-8">
+	<title>Функции и DOM</title>
+	<style>
+		table {
+			border-collapse: collapse;
+			margin: 10px 0;
+		}
+		td {
+			width: 40px;
+			height: 25px;
+			border: 1px solid black;
+			text-align: center;
+		}
+	</style>
+</head>
+<body>
+
+<p id="elem1-487">text 1</p>
+<p class="elem2-487">text 2</p>
+<script> // 487 (1, 2)
+'use strict';
+{
+	function setText(selector, text) {
+		let elem = document.querySelector(selector);
+		elem.textContent = text;
+	}
+
+	function setAttr(selector, attrName, attrValue) {
+		let elem = document.querySelector(selector);
+		elem.setAttribute(attrName, attrValue);
+	}
+
+	setText('#elem1-487', 'новый текст 1');
+	setText('.elem2-487', 'новый текст 2');
+	setAttr('#elem1-487', 'title', 'подсказка 487.2');
+}
+</script>
+
+<hr>
+
+<p class="p-488">абзац 1</p>
+<p class="p-488">абзац 2</p>
+<p class="p-488">абзац 3</p>
+<script> // 488 (1)
+'use strict';
+{
+	function appendText(selector, text) {
+		let elems = document.querySelectorAll(selector);
+		for (let elem of elems) {
+			elem.textContent += text;
+		}
+	}
+
+	appendText('.p-488', '!');
+}
+</script>
+
+<hr>
+
+<p class="p-489">489 абзац 1</p>
+<p class="p-489">489 абзац 2</p>
+<p class="p-489">489 абзац 3</p>
+<script> // 489 (1)
+'use strict';
+{
+	function forEach(selector, func) {
+		let elems = document.querySelectorAll(selector);
+		for (let elem of elems) {
+			func(elem);
+		}
+	}
+
+	forEach('.p-489', function(elem) {
+		elem.textContent += '!';
+	});
+}
+</script>
+
+<hr>
+
+<p class="p-490">абзац</p>
+<p class="p-490">абзац</p>
+<p class="p-490">абзац</p>
+<script> // 490 (1)
+'use strict';
+{
+	function forEach(selector, func) {
+		let elems = document.querySelectorAll(selector);
+		for (let i = 0; i < elems.length; i++) {
+			func(elems[i], i);
+		}
+	}
+
+	forEach('.p-490', function(elem, index) {
+		elem.textContent = (index + 1) + '. ' + elem.textContent;
+	});
+}
+</script>
+
+<hr>
+
+<div id="box-491">
+	<p>491 абзац 1</p>
+	<p>491 абзац 2</p>
+	<input id="inp-491">
+</div>
+<script> // 491 (1, 2, 3)
+'use strict';
+{
+	function appendText(elem, text) {
+		elem.textContent += text;
+	}
+
+	function setValue(input, text) {
+		input.value = text;
+	}
+
+	let paragraphs = document.querySelectorAll('#box-491 p');
+	for (let p of paragraphs) {
+		appendText(p, '!');
+	}
+
+	let inp = document.querySelector('#inp-491');
+	setValue(inp, 'значение 491.3');
+}
+</script>
+
+<hr>
+
+<div id="box-492">
+	<p>492 абзац 1</p>
+	<p>492 абзац 2</p>
+</div>
+<ul id="ul-492"></ul>
+<script> // 492 (1, 2, 3)
+'use strict';
+{
+	function appendText(elems, text) {
+		for (let elem of elems) {
+			elem.textContent += text;
+		}
+	}
+
+	function appendElem(ul, text) {
+		let li = document.createElement('li');
+		li.textContent = text;
+		ul.appendChild(li);
+	}
+
+	appendText(document.querySelectorAll('#box-492 p'), '!!!');
+
+	let ul = document.querySelector('#ul-492');
+	let arr = ['один', 'два', 'три', 'четыре'];
+	for (let item of arr) {
+		appendElem(ul, item);
+	}
+}
+</script>
+
+<hr>
+
+<div id="parent-493"></div>
+<script> // 493 (1)
+'use strict';
+{
+	function createTable(rows, cols, parent) {
+		let table = document.createElement('table');
+		for (let i = 0; i < rows; i++) {
+			let tr = document.createElement('tr');
+			for (let j = 0; j < cols; j++) {
+				let td = document.createElement('td');
+				td.textContent = (i + 1) + ':' + (j + 1);
+				tr.appendChild(td);
+			}
+			table.appendChild(tr);
+		}
+		parent.appendChild(table);
+	}
+
+	let parent = document.querySelector('#parent-493');
+	createTable(3, 4, parent);
+}
+</script>
+
+<hr>
+
+<div id="elem-494">
+	<p>1</p>
+	<p>2</p>
+	<p>3</p>
+</div>
+<script> // 494 (1, 2)
+'use strict';
+{
+	function createTable(rows, cols) {
+		let table = document.createElement('table');
+		for (let i = 0; i < rows; i++) {
+			let tr = document.createElement('tr');
+			for (let j = 0; j < cols; j++) {
+				let td = document.createElement('td');
+				td.textContent = 'x';
+				tr.appendChild(td);
+			}
+			table.appendChild(tr);
+		}
+		return table;
+	}
+
+	let div = document.querySelector('#elem-494');
+	let table = createTable(3, 4);
+	table.style.color = 'red';
+	div.appendChild(table);
+}
+</script>
+
+<hr>
+
+<div id="elem-495"></div>
+<script> // 495 (1)
+'use strict';
+{
+	function createTableByArr(arr) {
+		let table = document.createElement('table');
+		for (let subArr of arr) {
+			let tr = document.createElement('tr');
+			for (let elem of subArr) {
+				let td = document.createElement('td');
+				td.textContent = String(elem);
+				tr.appendChild(td);
+			}
+			table.appendChild(tr);
+		}
+		return table;
+	}
+
+	let div = document.querySelector('#elem-495');
+	let arr = [[1, 2, 3], [4, 5, 6], [7, 8, 9]];
+	let table = createTableByArr(arr);
+	div.appendChild(table);
+}
+</script>
+
+</body>
+</html>
